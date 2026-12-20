@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_peach_popsicle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/peach"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:peach_popsicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_peach_popsicle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:peach_popsicle"
+    ]
+  }
+}

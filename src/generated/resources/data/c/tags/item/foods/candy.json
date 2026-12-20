@@ -1,7 +1,18 @@
 {
   "values": [
     "bonappetit:chorus_fruit_popsicle",
+    "bonappetit:coconut_popsicle",
+    "bonappetit:dragon_fruit_popsicle",
+    "bonappetit:grapefruit_popsicle",
+    "bonappetit:grape_popsicle",
+    "bonappetit:lemon_popsicle",
     "bonappetit:lime_popsicle",
-    "bonappetit:melon_popsicle"
+    "bonappetit:mango_popsicle",
+    "bonappetit:melon_popsicle",
+    "bonappetit:orange_popsicle",
+    "bonappetit:blood_orange_popsicle",
+    "bonappetit:passion_fruit_popsicle",
+    "bonappetit:peach_popsicle",
+    "bonappetit:pomegranate_popsicle"
   ]
 }

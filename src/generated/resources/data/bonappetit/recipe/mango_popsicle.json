@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:foods/mango"
+    },
+    "I": {
+      "item": "minecraft:ice"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " FF",
+    "SFF",
+    "SI "
+  ],
+  "result": {
+    "count": 2,
+    "id": "bonappetit:mango_popsicle"
+  }
+}

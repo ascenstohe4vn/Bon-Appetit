@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/blood_orange"
+    },
+    {
+      "tag": "c:foods/blood_orange"
+    },
+    {
+      "tag": "c:foods/blood_orange"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "bonappetit:pie_crust"
+    },
+    {
+      "tag": "c:eggs"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "bonappetit:blood_orange_pie"
+  }
+}

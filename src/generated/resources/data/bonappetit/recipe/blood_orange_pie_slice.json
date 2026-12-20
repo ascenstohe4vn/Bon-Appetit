@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "bonappetit:blood_orange_pie"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "bonappetit:blood_orange_pie_slice"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coconut_cookie": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/coconut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:coconut_cookie"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coconut_cookie"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:coconut_cookie"
+    ]
+  }
+}

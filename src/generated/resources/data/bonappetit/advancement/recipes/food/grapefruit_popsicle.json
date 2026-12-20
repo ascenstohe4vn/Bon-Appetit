@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grapefruit_popsicle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bonappetit:grapefruit_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:grapefruit_popsicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_grapefruit_popsicle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:grapefruit_popsicle"
+    ]
+  }
+}

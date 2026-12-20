@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orange_popsicle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bonappetit:orange_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:orange_popsicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orange_popsicle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:orange_popsicle"
+    ]
+  }
+}
