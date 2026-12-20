@@ -102,17 +102,19 @@ public class BAItems {
     public static final DeferredItem<Item> BLACK_RASPBERRIES = ITEMS.register("black_raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
 
     //veggies
-    public static final DeferredItem<Item> CORN = ITEMS.register("corn", () -> new CornItem(new Item.Properties().food(BAFoodProperties.CORN)));
-
     public static final DeferredItem<Item> ONION = ITEMS.register("onion", () -> new Item(new Item.Properties().food(BAFoodProperties.ONION)));
     public static final DeferredItem<Item> ONION_SLICE = ITEMS.register("onion_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.ONION_SLICE)));
 
     public static final DeferredItem<Item> PUMPKIN_SLICE = ITEMS.register("pumpkin_slice", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())));
 
     //grains
+    public static final DeferredItem<Item> CORN = ITEMS.register("corn", () -> new CornItem(new Item.Properties().food(BAFoodProperties.CORN)));
     public static final DeferredItem<Item> RICE = ITEMS.register("rice", () -> new Item(new Item.Properties().food(BAFoodProperties.RICE)));
 
-    //tea and coffee
+    //forages
+    public static final DeferredItem<Item> ACORN = ITEMS.register("acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ACORN)));
+    public static final DeferredItem<Item> ROASTED_ACORN = ITEMS.register("roasted_acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ROASTED_ACORN)));
+
     public static final DeferredItem<Item> GREEN_TEA_LEAVES = ITEMS.register("green_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
     public static final DeferredItem<Item> YELLOW_TEA_LEAVES = ITEMS.register("yellow_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
     public static final DeferredItem<Item> BLACK_TEA_LEAVES = ITEMS.register("black_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
@@ -121,10 +123,6 @@ public class BAItems {
     //spices
     public static final DeferredItem<Item> CINNAMON_STICKS = ITEMS.register("cinnamon_sticks", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> CINNAMON_DUST = ITEMS.register("cinnamon_dust", () -> new Item(new Item.Properties()));
-
-    //misc
-    public static final DeferredItem<Item> ACORN = ITEMS.register("acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ACORN)));
-    public static final DeferredItem<Item> ROASTED_ACORN = ITEMS.register("roasted_acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ROASTED_ACORN)));
 
     //basic ingredients/meals (<1 fruit)
     public static final DeferredItem<Item> DOUGH = ITEMS.register("dough", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())));

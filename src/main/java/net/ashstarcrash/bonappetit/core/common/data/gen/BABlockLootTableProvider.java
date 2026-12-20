@@ -40,9 +40,6 @@ public class BABlockLootTableProvider extends BlockLootSubProvider {
         for (FlavoredItems.Flavor flavor : FlavoredItems.Flavor.values()) {
             if (!FlavoredItems.isAvailable(flavor, FlavoredItems.ItemType.CAKE)) continue;
 
-            FlavoredItems.Variant v = flavor.variants.get(FlavoredItems.ItemType.CAKE);
-            if (v.baseDisabled || v.sliceDisabled) continue;
-
             FlavoredItems.RegisteredFood cake = FlavoredItems.REGISTRY.get(flavor.id + FlavoredItems.ItemType.CAKE.suffix);
             FlavoredItems.RegisteredFood slice = FlavoredItems.REGISTRY.get(flavor.id + FlavoredItems.ItemType.CAKE.slice.suffix());
             if (cake == null || slice == null) continue;

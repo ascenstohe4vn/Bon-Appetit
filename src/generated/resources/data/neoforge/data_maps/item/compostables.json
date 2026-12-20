@@ -159,6 +159,12 @@
     "bonappetit:mango_pie_slice": {
       "chance": 0.25
     },
+    "bonappetit:melon_pie": {
+      "chance": 1.0
+    },
+    "bonappetit:melon_pie_slice": {
+      "chance": 0.25
+    },
     "bonappetit:onion": {
       "chance": 0.65
     },

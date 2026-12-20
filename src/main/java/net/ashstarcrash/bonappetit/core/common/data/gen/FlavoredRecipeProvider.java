@@ -114,12 +114,9 @@ public class FlavoredRecipeProvider {
 
     public static void buildRecipes(RecipeOutput output) {
         for (FlavoredItems.Flavor flavor : FlavoredItems.Flavor.values()) {
-            for (Map.Entry<FlavoredItems.ItemType, FlavoredItems.Variant> entry : flavor.variants.entrySet()) {
-                FlavoredItems.ItemType type = entry.getKey();
-                FlavoredItems.Variant variant = entry.getValue();
+            if (!flavor.isAvailable()) continue;
 
-                if (!variant.isAvailable() || variant.baseDisabled) continue;
-
+            for (FlavoredItems.ItemType type : flavor.offers.keySet()) {
                 RecipeGenerator generator = GENERATORS.get(type);
                 if (generator != null) {
                     String resultId = flavor.id + type.suffix;
@@ -129,7 +126,7 @@ public class FlavoredRecipeProvider {
                     }
                 }
 
-                if (type.hasSlice() && !variant.sliceDisabled) generateSliceRecipes(output, flavor, type);
+                if (type.hasSlice()) generateSliceRecipes(output, flavor, type);
             }
         }
     }

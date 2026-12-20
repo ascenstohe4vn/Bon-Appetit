@@ -18,6 +18,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -28,7 +29,194 @@ import static net.ashstarcrash.bonappetit.core.registry.BAItems.*;
 import static net.ashstarcrash.bonappetit.core.registry.BATags.Items.*;
 import static net.minecraft.world.effect.MobEffects.*;
 
+/**
+ * Registers every monotonous flavored food (gummies, cookies, popsicles, pies, cakes and their slices).
+ * <p>
+ * A {@link Flavor} is ONE effect plus an ingredient.
+ * Each {@link ItemType} (pie, cake, ...) knows its own nutrition, saturation and default strength/duration.
+ * A flavor only lists which item types it gets (its {@link Offer}s).
+ * Slices are derived automatically from the base item type, so they are never listed by hand.
+ * <p>
+ * Registry ids are built as {@code flavor.id + type.suffix} (for example {@code apple_pie} and {@code apple_pie_slice}).
+ */
 public class FlavoredItems {
+    // ------------------------------------------------------------------------------------------
+    // Offers
+    // ------------------------------------------------------------------------------------------
+
+    /**
+     * One item type a flavor is made into.
+     *
+     * @param type which item type
+     * @param hasEffect whether the item carries the flavor's effect
+     * @param amplifier effect level
+     * @param duration effect duration
+     */
+    public record Offer(ItemType type, boolean hasEffect, int amplifier, int duration) {}
+
+    /** A cookie with the flavor's effect at the default strength. */
+    private static Offer cookie() { return new Offer(ItemType.COOKIE, true, ItemType.COOKIE.amplifier, ItemType.COOKIE.duration); }
+
+    /** A popsicle with the flavor's effect at the default strength. */
+    private static Offer popsicle() { return new Offer(ItemType.POPSICLE, true, ItemType.POPSICLE.amplifier, ItemType.POPSICLE.duration); }
+
+    /** A pie (and its slices) with the flavor's effect at the default strength. */
+    private static Offer pie() { return new Offer(ItemType.PIE, true, ItemType.PIE.amplifier, ItemType.PIE.duration); }
+
+    /** A cake (and its slices) with the flavor's effect at the default strength. */
+    private static Offer cake() { return new Offer(ItemType.CAKE, true, ItemType.CAKE.amplifier, ItemType.CAKE.duration); }
+
+    /**
+     * A gummy.
+     * Gummies are the one type whose strength differs a lot per flavor because of how each effect works, so they always say it explicitly.
+     *
+     * @param amplifier effect level (0 = level I)
+     * @param duration effect duration in ticks
+     */
+    private static Offer gummy(int amplifier, int duration) { return new Offer(ItemType.GUMMY, true, amplifier, duration); }
+
+    /**
+     * An item of this type that has no effect.
+     *
+     * @param type which item type to register without an effect
+     */
+    private static Offer plain(ItemType type) { return new Offer(type, false, 0, 0); }
+
+    // ------------------------------------------------------------------------------------------
+    // Flavors
+    // ------------------------------------------------------------------------------------------
+
+    /**
+     * Every flavor.
+     * A flavor is one effect, one ingredient and a list of item types it is made into.
+     */
+    public enum Flavor {
+        // fruits
+        APPLE("apple", FlavorIngredient.of(TagOrItem.tag(FOODS_APPLE), TagOrItem.item(() -> APPLE_SLICE)),
+                () -> ABSORPTION,
+                pie(), cake(), gummy(4, 100)),
+
+        BANANA("banana", FlavorIngredient.of(TagOrItem.tag(FOODS_BANANA)),
+                () -> AGILITY,
+                cake(), gummy(0, 100)),
+
+        CHERRY("cherry", FlavorIngredient.of(TagOrItem.tag(FOODS_CHERRY)),
+                () -> TWIN_STRIKE,
+                cookie(), pie(), cake(), gummy(3, 200)),
+
+        CHORUS_FRUIT("chorus_fruit", FlavorIngredient.of(TagOrItem.item(() -> Items.CHORUS_FRUIT)),
+                () -> REFLECTION, // TODO placeholder effect
+                cookie(), popsicle(), pie(), gummy(2, 150)),
+
+        COCONUT("coconut", FlavorIngredient.of(TagOrItem.tag(FOODS_COCONUT)),
+                () -> RAMPART,
+                cookie(), popsicle(), gummy(2, 200)),
+
+        DRAGON_FRUIT("dragon_fruit", FlavorIngredient.of(TagOrItem.tag(FOODS_DRAGON_FRUIT), TagOrItem.item(() -> DRAGON_FRUIT_SLICE)),
+                () -> FLAK,
+                popsicle(), pie(), gummy(4, 150)),
+
+        GRAPEFRUIT("grapefruit", FlavorIngredient.of(TagOrItem.tag(FOODS_GRAPEFRUIT), TagOrItem.item(() -> GRAPEFRUIT_SLICE)),
+                () -> REFLECTION,
+                popsicle(), pie(), cake(), gummy(2, 200)),
+
+        GRAPE("grape", FlavorIngredient.of(TagOrItem.tag(FOODS_GRAPE)),
+                () -> DISCHARGE, // TODO temp effect
+                popsicle(), gummy(2, 200)),
+
+        LEMON("lemon", FlavorIngredient.of(TagOrItem.tag(FOODS_LEMON), TagOrItem.item(() -> LEMON_SLICE)),
+                () -> RESONANCE,
+                cookie(), popsicle(), pie(), cake(), gummy(9, 20)),
+
+        LIME("lime", FlavorIngredient.of(TagOrItem.tag(FOODS_LIME), TagOrItem.item(() -> LIME_SLICE)),
+                () -> DISSONANCE,
+                cookie(), popsicle(), pie(), cake(), gummy(9, 20)),
+
+        MANGO("mango", FlavorIngredient.of(TagOrItem.tag(FOODS_MANGO)),
+                null,
+                plain(ItemType.POPSICLE), plain(ItemType.PIE), plain(ItemType.GUMMY)),
+
+        MELON("melon", FlavorIngredient.of(TagOrItem.item(() -> Items.MELON_SLICE)),
+                () -> HEAL,
+                popsicle(), pie(), gummy(0, 1)),
+
+        ORANGE("orange", FlavorIngredient.of(TagOrItem.tag(FOODS_ORANGE), TagOrItem.item(() -> ORANGE_SLICE)),
+                () -> CONCENTRATION,
+                popsicle(), pie(), cake(), gummy(0, 100)),
+
+        BLOOD_ORANGE("blood_orange", FlavorIngredient.of(TagOrItem.tag(FOODS_BLOOD_ORANGE)),
+                () -> NUZLOCKE,
+                popsicle(), pie(), cake(), gummy(4, 6000)),
+
+        PASSION_FRUIT("passion_fruit", FlavorIngredient.of(TagOrItem.tag(ModUtil.COMMON.tag(Registries.ITEM, "foods/passion_fruit"))),
+                () -> ModUtil.AT.getEffect("spitting", null),
+                ModRequirement.of(ModUtil.AT),
+                popsicle(), gummy(4, 75)),
+
+        PEACH("peach", FlavorIngredient.of(TagOrItem.tag(FOODS_PEACH)),
+                () -> VITALITY,
+                popsicle(), gummy(4, 200)),
+
+        PINEAPPLE("pineapple", FlavorIngredient.of(TagOrItem.tag(FOODS_PINEAPPLE)),
+                () -> AGILITY, // TODO placeholder effect
+                plain(ItemType.CAKE), gummy(0, 100)),
+
+        POMEGRANATE("pomegranate", FlavorIngredient.of(TagOrItem.tag(FOODS_POMEGRANATE), TagOrItem.item(() -> POMEGRANATE_SLICE)),
+                () -> PROLIFERATE,
+                popsicle(), pie(), gummy(4, 100)),
+
+        // forages
+        COFFEE_CHERRY("coffee_cherry", FlavorIngredient.of(TagOrItem.tag(CROPS_COFFEE)),
+                () -> CAFFEINATED,
+                gummy(2, 100));
+
+        /** Used as the start of every registry id. */
+        public final String id;
+        /** What the flavor is made from, used by recipes. */
+        public final FlavorIngredient ingredient;
+        /** The flavor's single effect, or null if it has none yet. */
+        @Nullable public final Supplier<Holder<MobEffect>> effect;
+        /** Which item types this flavor is made into. */
+        public final Map<ItemType, Offer> offers = new EnumMap<>(ItemType.class);
+        @Nullable public final ModRequirement requirement;
+
+        /**
+         * @param id start of the registry ids
+         * @param ingredient what the flavor is made from
+         * @param effect the flavor's one effect, or null for none
+         * @param offers the item types this flavor is made into
+         */
+        Flavor(String id, FlavorIngredient ingredient, @Nullable Supplier<Holder<MobEffect>> effect, Offer... offers) {
+            this(id, ingredient, effect, null, offers);
+        }
+
+        /**
+         * Same as above, but the flavor is only registered while the required mod(s) are loaded.
+         *
+         * @param requirement which mod(s) must be loaded
+         */
+        Flavor(String id, FlavorIngredient ingredient, @Nullable Supplier<Holder<MobEffect>> effect, @Nullable ModRequirement requirement, Offer... offers) {
+            this.id = id;
+            this.ingredient = ingredient;
+            this.effect = effect;
+            this.requirement = requirement;
+            for (Offer offer : offers) this.offers.put(offer.type(), offer);
+        }
+
+        /** @return true if the mod this flavor needs (if any) is loaded */
+        public boolean isAvailable() {
+            return requirement == null || requirement.isMet();
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------------------------------
+
+    /**
+     * A yes/no check for whether some mod(s) are loaded.
+     * Used to hide flavors that depend on another mod.
+     */
     @FunctionalInterface
     public interface ModRequirement {
         boolean isMet();
@@ -64,18 +252,10 @@ public class FlavoredItems {
         }
     }
 
-    public record Effect(Supplier<Holder<MobEffect>> source, int amplifier, int duration, float chance) {
-        public static Effect of(Supplier<Holder<MobEffect>> source, int amplifier, int duration) {
-            return new Effect(source, amplifier, duration, 1F);
-        }
-
-        public static Effect of(Supplier<Holder<MobEffect>> source, int amplifier, int duration, float chance) {
-            return new Effect(source, amplifier, duration, chance);
-        }
-    }
-
-    public record SliceForm(String suffix, int nutrition, float saturation, boolean fast) {}
-
+    /**
+     * Something that was registered, whether it is a plain item or a block.
+     * Lets the rest of the mod treat both the same way.
+     */
     public sealed interface RegisteredFood {
         ItemLike asItemLike();
         ResourceLocation getId();
@@ -91,106 +271,9 @@ public class FlavoredItems {
         }
     }
 
-    public enum ItemType {
-        GUMMY(2, 0.2F, true, "_gummy", null),
-        COOKIE(2, 0.125F, true, "_cookie", null),
-        POPSICLE(3, 0.3F, false, "_popsicle", null),
-        PIE(8, 0.5F, false, "_pie", new SliceForm("_pie_slice", 2, 0.5F, true)),
-        CAKE(0, 0F, false, "_cake", new SliceForm("_cake_slice", 2, 0.1F, true));
-
-        public final int nutrition;
-        public final float saturation;
-        public final boolean fast;
-        public final String suffix;
-        @Nullable public final SliceForm slice;
-
-        ItemType(int nutrition, float saturation, boolean fast, String suffix, @Nullable SliceForm slice) {
-            this.nutrition = nutrition;
-            this.saturation = saturation;
-            this.fast = fast;
-            this.suffix = suffix;
-            this.slice = slice;
-        }
-
-        public boolean hasSlice() {
-            return slice != null;
-        }
-    }
-
-    public static final class Variant {
-        @Nullable private Effect effect;
-        @Nullable private Effect sliceEffect;
-        @Nullable private Integer nutrition;
-        @Nullable private Float saturation;
-        @Nullable private Integer sliceNutrition;
-        @Nullable private Float sliceSaturation;
-        public boolean baseDisabled;
-        public boolean sliceDisabled;
-        @Nullable private ModUtil requiredMod;
-
-        private Variant() {}
-
-        public static Variant plain() {
-            return new Variant();
-        }
-
-        public static Variant effect(Supplier<Holder<MobEffect>> source, int amplifier, int duration) {
-            Variant v = new Variant();
-            v.effect = Effect.of(source, amplifier, duration);
-            return v;
-        }
-
-        public static Variant effect(Supplier<Holder<MobEffect>> source, int amplifier, int duration, float chance) {
-            Variant v = new Variant();
-            v.effect = Effect.of(source, amplifier, duration, chance);
-            return v;
-        }
-
-        public Variant sliceEffect(Supplier<Holder<MobEffect>> source, int amplifier, int duration) {
-            this.sliceEffect = Effect.of(source, amplifier, duration);
-            return this;
-        }
-
-        public Variant sliceEffect(Supplier<Holder<MobEffect>> source, int amplifier, int duration, float chance) {
-            this.sliceEffect = Effect.of(source, amplifier, duration, chance);
-            return this;
-        }
-
-        public Variant nutrition(int nutrition) {
-            this.nutrition = nutrition;
-            return this;
-        }
-
-        public Variant saturation(float saturation) {
-            this.saturation = saturation;
-            return this;
-        }
-
-        public Variant sliceNutrition(int nutrition) {
-            this.sliceNutrition = nutrition;
-            return this;
-        }
-
-        public Variant sliceSaturation(float saturation) {
-            this.sliceSaturation = saturation;
-            return this;
-        }
-
-        public Variant noSlice() {
-            this.sliceDisabled = true;
-            return this;
-        }
-
-        public Variant sliceOnly() {
-            this.baseDisabled = true;
-            return this;
-        }
-
-        public boolean isAvailable() {
-            return requiredMod == null || requiredMod.isLoaded();
-        }
-    }
-
+    /**
+     * Either a tag or a single item, used as a recipe ingredient.
+     */
     public sealed interface TagOrItem {
         Ingredient toIngredient();
 
@@ -206,6 +289,12 @@ public class FlavoredItems {
         static TagOrItem item(Supplier<ItemLike> item) { return new Single(item); }
     }
 
+    /**
+     * The ingredient a flavor is made from: the whole fruit, or a slice form.
+     *
+     * @param full the whole fruit
+     * @param slice the slice form, or null if the fruit has none
+     */
     public record FlavorIngredient(TagOrItem full, @Nullable TagOrItem slice) {
         public static FlavorIngredient of(TagOrItem full) {
             return new FlavorIngredient(full, null);
@@ -215,214 +304,221 @@ public class FlavoredItems {
             return new FlavorIngredient(full, slice);
         }
 
+        /** @return the slice if the fruit has one, otherwise the whole fruit */
         public TagOrItem preferSlice() {
             return slice != null ? slice : full;
         }
     }
 
-    public enum Flavor {
-        APPLE("apple", FlavorIngredient.of(TagOrItem.tag(FOODS_APPLE), TagOrItem.item(() -> APPLE_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> ABSORPTION, 1, 900).sliceEffect(() -> ABSORPTION, 1, 200),
-                ItemType.CAKE, Variant.effect(() -> ABSORPTION, 0, 200).sliceEffect(() -> ABSORPTION, 0, 200),
-                ItemType.GUMMY, Variant.effect(() -> ABSORPTION, 4, 100)
-        )),
-        BANANA("banana", FlavorIngredient.of(TagOrItem.tag(FOODS_BANANA)), Map.of(
-                ItemType.CAKE, Variant.plain().sliceNutrition(2).sliceSaturation(0.125F),
-                ItemType.GUMMY, Variant.effect(() -> AGILITY, 0, 100)
-        )),
-        CHERRY("cherry", FlavorIngredient.of(TagOrItem.tag(FOODS_CHERRY)), Map.of(
-                ItemType.PIE, Variant.effect(() -> TWIN_STRIKE, 1, 900).sliceEffect(() -> TWIN_STRIKE, 1, 200),
-                ItemType.CAKE, Variant.effect(() -> TWIN_STRIKE, 0, 200).sliceEffect(() -> TWIN_STRIKE, 0, 200),
-                ItemType.GUMMY, Variant.effect(() -> TWIN_STRIKE, 3, 200)
-        )),
-        CHORUS_FRUIT("chorus_fruit", FlavorIngredient.of(TagOrItem.item(() -> Items.CHORUS_FRUIT), TagOrItem.item(() -> GRAPEFRUIT_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> REFLECTION, 1, 900).sliceEffect(() -> REFLECTION, 1, 200),
-                ItemType.GUMMY, Variant.plain()
-        )),
-        COCONUT("coconut", FlavorIngredient.of(TagOrItem.tag(FOODS_COCONUT)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> RAMPART, 2, 200)
-        )),
-        DRAGON_FRUIT("dragon_fruit", FlavorIngredient.of(TagOrItem.tag(FOODS_DRAGON_FRUIT), TagOrItem.item(() -> DRAGON_FRUIT_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> FLAK, 1, 900).sliceEffect(() -> FLAK, 1, 200),
-                ItemType.GUMMY, Variant.effect(() -> FLAK, 4, 150)
-        )),
-        GRAPEFRUIT("grapefruit", FlavorIngredient.of(TagOrItem.tag(FOODS_GRAPEFRUIT), TagOrItem.item(() -> GRAPEFRUIT_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> REFLECTION, 1, 900).sliceEffect(() -> REFLECTION, 1, 200),
-                ItemType.GUMMY, Variant.plain()
-        )),
-        GRAPE("grape", FlavorIngredient.of(TagOrItem.tag(FOODS_GRAPE)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> DISCHARGE/* temp effect */, 2, 200)
-        )),
-        LEMON("lemon", FlavorIngredient.of(TagOrItem.tag(FOODS_LEMON), TagOrItem.item(() -> LEMON_SLICE)), Map.of(
-                ItemType.COOKIE, Variant.effect(() -> RESONANCE, 0, 100),
-                ItemType.PIE, Variant.effect(() -> RESONANCE, 1, 900).sliceEffect(() -> RESONANCE, 1, 200),
-                ItemType.CAKE, Variant.effect(() -> RESONANCE, 0, 200).sliceEffect(() -> RESONANCE, 0, 200),
-                ItemType.GUMMY, Variant.effect(() -> RESONANCE, 9, 20)
-        )),
-        LIME("lime", FlavorIngredient.of(TagOrItem.tag(FOODS_LIME), TagOrItem.item(() -> LIME_SLICE)), Map.of(
-                ItemType.COOKIE, Variant.effect(() -> DISSONANCE, 0, 100),
-                ItemType.POPSICLE, Variant.effect(() -> DISSONANCE, 0, 300).nutrition(3).saturation(0.4F),
-                ItemType.PIE, Variant.effect(() -> DISSONANCE, 1, 900).sliceEffect(() -> DISSONANCE, 1, 200),
-                ItemType.CAKE, Variant.effect(() -> DISSONANCE, 0, 200).sliceEffect(() -> DISSONANCE, 0, 200),
-                ItemType.GUMMY, Variant.effect(() -> DISSONANCE, 9, 20)
-        )),
-        MANGO("mango", FlavorIngredient.of(TagOrItem.tag(FOODS_MANGO)), Map.of(
-                ItemType.PIE, Variant.plain().sliceNutrition(2).sliceSaturation(0.5F),
-                ItemType.GUMMY, Variant.plain()
-        )),
-        MELON("melon", FlavorIngredient.of(TagOrItem.item(() -> Items.MELON_SLICE)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> HEAL, 0, 1)
-        )),
-        ORANGE("orange", FlavorIngredient.of(TagOrItem.tag(FOODS_ORANGE), TagOrItem.item(() -> ORANGE_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> CONCENTRATION, 1, 900).sliceEffect(() -> CONCENTRATION, 1, 200),
-                ItemType.CAKE, Variant.effect(() -> CONCENTRATION, 0, 200).sliceEffect(() -> CONCENTRATION, 0, 150),
-                ItemType.GUMMY, Variant.effect(() -> CONCENTRATION, 0, 100)
-        )),
-        BLOOD_ORANGE("blood_orange", FlavorIngredient.of(TagOrItem.tag(FOODS_BLOOD_ORANGE)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> NUZLOCKE, 4, 6000)
-        )),
-        PASSION_FRUIT("passion_fruit", FlavorIngredient.of(
-                TagOrItem.tag(ModUtil.COMMON.tag(Registries.ITEM, "foods/passion_fruit"))
-        ), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> ModUtil.AT.getEffect("spitting", null), 4, 75)
-        ), ModRequirement.of(ModUtil.AT)),
-        PEACH("peach", FlavorIngredient.of(TagOrItem.tag(FOODS_PEACH)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> VITALITY, 4, 200)
-        )),
-        PINEAPPLE("pineapple", FlavorIngredient.of(TagOrItem.tag(FOODS_PINEAPPLE)), Map.of(
-                ItemType.CAKE, Variant.plain().sliceNutrition(2).sliceSaturation(0.125F),
-                ItemType.GUMMY, Variant.effect(() -> AGILITY, 0, 100)
-        )),
-        POMEGRANATE("pomegranate", FlavorIngredient.of(TagOrItem.tag(FOODS_POMEGRANATE), TagOrItem.item(() -> POMEGRANATE_SLICE)), Map.of(
-                ItemType.PIE, Variant.effect(() -> PROLIFERATE, 1, 900).sliceEffect(() -> PROLIFERATE, 1, 200),
-                ItemType.GUMMY, Variant.effect(() -> PROLIFERATE, 4, 100)
-        )),
+    // ------------------------------------------------------------------------------------------
+    // Item types: the default numbers for each kind of food
+    // ------------------------------------------------------------------------------------------
 
-        COFFEE_CHERRY("coffee_cherry", FlavorIngredient.of(TagOrItem.tag(CROPS_COFFEE)), Map.of(
-                ItemType.GUMMY, Variant.effect(() -> CAFFEINATED, 2, 100)
-        ));
+    /**
+     * How a slice of a bigger food behaves (for example a pie slice).
+     *
+     * @param suffix added to the flavor id
+     * @param nutrition health restored
+     * @param saturation regeneration value
+     * @param fast whether the slice is eaten quickly
+     * @param amplifier effect level of the slice
+     * @param duration effect duration of the slice
+     */
+    public record SliceForm(String suffix, int nutrition, float saturation, boolean fast, int amplifier, int duration) {}
 
-        public final String id;
-        public final FlavorIngredient ingredient;
-        public final Map<ItemType, Variant> variants;
-        @Nullable public final ModRequirement requirement;
+    /**
+     * The kinds of flavored food.
+     * This is where the default numbers are, so a meal type sets its own base duration.
+     */
+    public enum ItemType {
+        GUMMY(2, 0.2F, true, "_gummy", 0, 100, null),
+        COOKIE(2, 0.125F, true, "_cookie", 0, 100, null),
+        POPSICLE(3, 0.3F, false, "_popsicle", 0, 300, null),
+        PIE(8, 0.5F, false, "_pie", 1, 900,
+                new SliceForm("_pie_slice", 2, 0.5F, true, 1, 200)),
+        CAKE(0, 0F, false, "_cake", 0, 200,
+                new SliceForm("_cake_slice", 2, 0.1F, true, 0, 200));
 
-        Flavor(String id, FlavorIngredient ingredient, Map<ItemType, Variant> variants) {
-            this(id, ingredient, variants, null);
+        public final int nutrition;
+        public final float saturation;
+        public final boolean fast;
+        public final String suffix;
+        /** Default effect level for this type. */
+        public final int amplifier;
+        /** Default effect duration for this type. */
+        public final int duration;
+        @Nullable public final SliceForm slice;
+
+        ItemType(int nutrition, float saturation, boolean fast, String suffix, int amplifier, int duration, @Nullable SliceForm slice) {
+            this.nutrition = nutrition;
+            this.saturation = saturation;
+            this.fast = fast;
+            this.suffix = suffix;
+            this.amplifier = amplifier;
+            this.duration = duration;
+            this.slice = slice;
         }
 
-        Flavor(String id, FlavorIngredient ingredient, Map<ItemType, Variant> variants, @Nullable ModRequirement requirement) {
-            this.id = id;
-            this.ingredient = ingredient;
-            this.variants = variants;
-            this.requirement = requirement;
-        }
-
-        public boolean isAvailable() {
-            return requirement == null || requirement.isMet();
+        public boolean hasSlice() {
+            return slice != null;
         }
     }
 
+    // ------------------------------------------------------------------------------------------
+    // Registration
+    // ------------------------------------------------------------------------------------------
+
+    /** Everything registered here, keyed by registry id, in registration order. */
     public static final Map<String, RegisteredFood> REGISTRY = new LinkedHashMap<>();
+    /** Whether each registered id is a slice or a whole food. */
     public static final Map<String, Boolean> IS_SLICE = new LinkedHashMap<>();
 
     static {
         for (Flavor flavor : Flavor.values()) {
-            for (Map.Entry<ItemType, Variant> entry : flavor.variants.entrySet()) {
-                ItemType type = entry.getKey();
-                Variant v = entry.getValue();
-
-                if (type == ItemType.CAKE) {
-                    if (!v.baseDisabled) {
-                        registerCake(flavor.id + type.suffix,
-                                v.nutrition != null ? v.nutrition : type.nutrition,
-                                v.saturation != null ? v.saturation : type.saturation,
-                                v.effect);
-                    }
-                    if (type.hasSlice() && !v.sliceDisabled) {
-                        SliceForm slice = type.slice;
-                        register(flavor.id + slice.suffix(),
-                                v.sliceNutrition != null ? v.sliceNutrition : slice.nutrition(),
-                                v.sliceSaturation != null ? v.sliceSaturation : slice.saturation(),
-                                slice.fast(), v.sliceEffect, true);
-                    }
-                    continue;
-                }
-
-                if (!v.baseDisabled) {
-                    register(flavor.id + type.suffix,
-                            v.nutrition != null ? v.nutrition : type.nutrition,
-                            v.saturation != null ? v.saturation : type.saturation,
-                            type.fast, v.effect, false);
-                }
-
-                if (type.hasSlice() && !v.sliceDisabled) {
-                    SliceForm slice = type.slice;
-                    register(flavor.id + slice.suffix(),
-                            v.sliceNutrition != null ? v.sliceNutrition : slice.nutrition(),
-                            v.sliceSaturation != null ? v.sliceSaturation : slice.saturation(),
-                            slice.fast(), v.sliceEffect, true);
-                }
+            if (!flavor.isAvailable()) continue;
+            for (Offer offer : flavor.offers.values()) {
+                registerOffer(flavor, offer);
             }
         }
     }
 
     public static void touch() {}
 
-    private static void register(String id, int nutrition, float saturation, boolean fast, @Nullable Effect effect, boolean isSlice) {
-        DeferredItem<Item> item = ITEMS.registerItem(id, props -> {
-            FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
-            if (fast) food.fast();
-            if (effect != null) {
-                food.effect(() -> {
-                    Holder<MobEffect> holder = effect.source().get();
-                    return holder == null ? null : new MobEffectInstance(holder, effect.duration(), effect.amplifier());
-                }, effect.chance());
-            }
-            return new Item(props.food(food.build()));
-        });
+    /**
+     * Registers one item type of one flavor, plus its slice if the type has one.
+     *
+     * @param flavor the flavor being registered
+     * @param offer which item type, and how strong its effect is
+     */
+    private static void registerOffer(Flavor flavor, Offer offer) {
+        ItemType type = offer.type();
+        Supplier<Holder<MobEffect>> effect = offer.hasEffect() ? flavor.effect : null;
+        String id = flavor.id + type.suffix;
+
+        if (type == ItemType.CAKE) {
+            registerCake(id, type.nutrition, type.saturation, effect, offer.amplifier(), offer.duration());
+        } else {
+            registerItem(id, type.nutrition, type.saturation, type.fast, effect, offer.amplifier(), offer.duration(), false);
+        }
+
+        // slices are derived from the base type and carry the same effect (or none)
+        SliceForm slice = type.slice;
+        if (slice != null) {
+            registerItem(flavor.id + slice.suffix(), slice.nutrition(), slice.saturation(), slice.fast(),
+                    effect, slice.amplifier(), slice.duration(), true);
+        }
+    }
+
+    /**
+     * Builds the food stats for one item.
+     *
+     * @param nutrition  health restored
+     * @param saturation regeneration value
+     * @param fast whether the food is eaten quickly
+     * @param effect the effect to apply, or null for none
+     * @param amplifier effect level
+     * @param duration effect duration in ticks
+     * @return the finished food properties
+     */
+    private static FoodProperties buildFood(int nutrition, float saturation, boolean fast, @Nullable Supplier<Holder<MobEffect>> effect, int amplifier, int duration) {
+        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
+        if (fast) food.fast();
+        if (effect != null) {
+            // the effect is looked up when the food is eaten, because effects may not exist yet at registration time
+            food.effect(() -> {
+                Holder<MobEffect> holder = effect.get();
+                return holder == null ? null : new MobEffectInstance(holder, duration, amplifier);
+            }, 1F);
+        }
+        return food.build();
+    }
+
+    /**
+     * Registers a normal food item.
+     *
+     * @param id full registry id, for example "apple_pie"
+     * @param nutrition health restored
+     * @param saturation regeneration value
+     * @param fast whether the food is eaten quickly
+     * @param effect the effect to apply, or null for none
+     * @param amplifier effect level
+     * @param duration effect duration in ticks
+     * @param isSlice whether this is a slice of a bigger food
+     */
+    private static void registerItem(String id, int nutrition, float saturation, boolean fast, @Nullable Supplier<Holder<MobEffect>> effect, int amplifier, int duration, boolean isSlice) {
+        DeferredItem<Item> item = ITEMS.registerItem(id, props -> new Item(props.food(buildFood(nutrition, saturation, fast, effect, amplifier, duration))));
 
         REGISTRY.put(id, new RegisteredFood.ItemBacked(item));
         IS_SLICE.put(id, isSlice);
     }
 
-    private static void registerCake(String id, int nutrition, float saturation, @Nullable Effect effect) {
-        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
-        if (effect != null) {
-            food.effect(() -> {
-                Holder<MobEffect> holder = effect.source().get();
-                return holder == null ? null : new MobEffectInstance(holder, effect.duration(), effect.amplifier());
-            }, effect.chance());
-        }
-        DeferredBlock<BAFlavorCakeBlock> block = BABlocks.registerFlavorCakes(id, food.build());
+    /**
+     * Registers a cake block.
+     *
+     * @param id full registry id, for example "apple_cake"
+     * @param nutrition health restored
+     * @param saturation regeneration value
+     * @param effect the effect to apply, or null for none
+     * @param amplifier effect level
+     * @param duration effect duration in ticks
+     */
+    private static void registerCake(String id, int nutrition, float saturation, @Nullable Supplier<Holder<MobEffect>> effect, int amplifier, int duration) {
+        DeferredBlock<BAFlavorCakeBlock> block = BABlocks.registerFlavorCakes(id, buildFood(nutrition, saturation, false, effect, amplifier, duration));
+
         REGISTRY.put(id, new RegisteredFood.BlockBacked(block));
         IS_SLICE.put(id, false);
     }
 
+    // ------------------------------------------------------------------------------------------
+    // Lookups
+    // ------------------------------------------------------------------------------------------
+
+    /**
+     * @param flavor the flavor
+     * @param type the item type
+     * @return true if this flavor is made into this type and its mod (if any) is loaded
+     */
     public static boolean isAvailable(Flavor flavor, ItemType type) {
-        return flavor.variants.containsKey(type) && flavor.isAvailable();
+        return flavor.offers.containsKey(type) && flavor.isAvailable();
     }
 
+    /**
+     * Runs code for every registered food of one type, with separate code for whole foods and slices.
+     *
+     * @param type which item type to loop over
+     * @param baseConsumer called for each whole food
+     * @param sliceConsumer called for each slice
+     */
     public static void forEachRegistered(ItemType type, BiConsumer<Flavor, RegisteredFood> baseConsumer, BiConsumer<Flavor, RegisteredFood> sliceConsumer) {
         for (Flavor flavor : Flavor.values()) {
             if (!isAvailable(flavor, type)) continue;
-            Variant v = flavor.variants.get(type);
 
-            if (!v.baseDisabled) {
-                RegisteredFood base = REGISTRY.get(flavor.id + type.suffix);
-                if (base != null) baseConsumer.accept(flavor, base);
-            }
-            if (type.hasSlice() && !v.sliceDisabled) {
+            RegisteredFood base = REGISTRY.get(flavor.id + type.suffix);
+            if (base != null) baseConsumer.accept(flavor, base);
+
+            if (type.slice != null) {
                 RegisteredFood slice = REGISTRY.get(flavor.id + type.slice.suffix());
                 if (slice != null) sliceConsumer.accept(flavor, slice);
             }
         }
     }
 
+    /**
+     * Runs the same code for every registered food of one type.
+     *
+     * @param type which item type to loop over
+     * @param consumer called for each food
+     */
     public static void forEachRegistered(ItemType type, BiConsumer<Flavor, RegisteredFood> consumer) {
         forEachRegistered(type, consumer, consumer);
     }
 
+    /**
+     * Adds every registered food of one type to the creative tab.
+     *
+     * @param output the creative tab output
+     * @param type which item type to add
+     */
     public static void addAllOfType(CreativeModeTab.Output output, ItemType type) {
         forEachRegistered(type, (flavor, food) -> output.accept(food.asItemLike()));
     }

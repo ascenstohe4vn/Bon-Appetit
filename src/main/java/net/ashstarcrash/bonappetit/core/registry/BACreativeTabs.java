@@ -129,6 +129,9 @@ public class BACreativeTabs {
                 output.accept(PUMPKIN_SLICE);
 
                 //forages
+                output.accept(ACORN);
+                output.accept(ROASTED_ACORN);
+
                 altTabAccept(output, RED_MUSHROOM);
                 altTabAccept(output, BROWN_MUSHROOM);
                 altTabAccept(output, CRIMSON_FUNGUS);
@@ -169,10 +172,6 @@ public class BACreativeTabs {
                 //spices
                 output.accept(CINNAMON_STICKS);
                 output.accept(CINNAMON_DUST);
-
-                //misc
-                output.accept(ACORN);
-                output.accept(ROASTED_ACORN);
 
                 //baking & cooking ingredients
                 output.accept(DOUGH);
