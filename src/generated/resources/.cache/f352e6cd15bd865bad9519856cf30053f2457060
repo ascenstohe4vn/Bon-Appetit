@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T15:01:15.204260944	Item Models: bonappetit
+// 1.21.1	2026-12-20T15:03:54.899147555	Item Models: bonappetit
 ec3c3ea6a4c300bc3d777f48d375957a22f30006 assets/bonappetit/models/item/acorn.json
 5953bac818e0925ab2b3cb45857599a494346edf assets/bonappetit/models/item/ambrosia_salad.json
 26d3d8ac0355e8f17e487599b50438337f53a7e1 assets/bonappetit/models/item/apple_cake.json
@@ -17,6 +17,7 @@ c7dbf4f2e90073b3fb6f3c197e6d14073fe869be assets/bonappetit/models/item/banana_br
 89829356ca2116248427c9d60ffd36694db3caae assets/bonappetit/models/item/banana_cake_slice.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/banana_gummy.json
 7994625c4a199a859efb472f5feb4f7374ca4c99 assets/bonappetit/models/item/banana_milk_bottle.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/banana_popsicle.json
 707bc538bfe6b1d70b338ec885874797c0c19a02 assets/bonappetit/models/item/banana_smoothie.json
 aa023740ca93b0df0bf8e1046aadd96d814dba51 assets/bonappetit/models/item/black_raspberries.json
 c2dcab64d245688529698264c3369795f90fdf70 assets/bonappetit/models/item/black_tea_leaves.json

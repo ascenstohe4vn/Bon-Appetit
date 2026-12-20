@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T15:01:15.207569045	Recipes
+// 1.21.1	2026-12-20T15:03:54.902188103	Recipes
 48e1e5b98507f7062bb0b6fdce6a50c70445a462 data/bonappetit/advancement/recipes/cooking/beetroot_soup_from_cooking.json
 2273cdba46498bd8fcfa4c973349762f7b2158a4 data/bonappetit/advancement/recipes/cooking/candied_lime_slices_from_cooking.json
 f5e7b3e6243eab87954570c5163847b47a83c67b data/bonappetit/advancement/recipes/cooking/caramel_from_cooking.json
@@ -19,6 +19,7 @@ bd712bead9ea1d2a375675d225bdfa2b0b3dcd45 data/bonappetit/advancement/recipes/foo
 70c43d1fd2e5cf7b7c1e37fb10a49d39f1f88146 data/bonappetit/advancement/recipes/food/banana_cake_from_slices.json
 2cc3f473e698bbcc0657b8868cf5861ca47671a7 data/bonappetit/advancement/recipes/food/banana_cake_slice.json
 a828bae35e12ea2d4c2752845f91857f10da4b21 data/bonappetit/advancement/recipes/food/banana_gummy.json
+0c20c750e65a49d1b119845c0f01fa93d2740d2a data/bonappetit/advancement/recipes/food/banana_popsicle.json
 19a008911d9503a9c2f14c86a718ede9e3af46ae data/bonappetit/advancement/recipes/food/blood_orange_cake.json
 b1396e4f6b59632973165d54b8e1100b6179dd19 data/bonappetit/advancement/recipes/food/blood_orange_cake_from_slices.json
 031086fc7f5dac1a708965c07a77a38a191925d5 data/bonappetit/advancement/recipes/food/blood_orange_cake_slice.json
@@ -171,6 +172,7 @@ d24cdc9f1c6d5b8c878379aac2fd7ce1d65eb987 data/bonappetit/recipe/banana_cake.json
 61801102788b2da2f3a4032f70ee8265118b514b data/bonappetit/recipe/banana_cake_from_slices.json
 ee26c3d4ebaeaf392b54a9f86c8b3e8d611ded13 data/bonappetit/recipe/banana_cake_slice.json
 3520242e8ffa3413cbd3d26dbaee08b24d54e383 data/bonappetit/recipe/banana_gummy.json
+4db49259007f1f59db3449655fc22954d25691b5 data/bonappetit/recipe/banana_popsicle.json
 48e1e88214dbc20c07fd9e642d8e25472bbffa16 data/bonappetit/recipe/blood_orange_cake.json
 84a2e7680fcc9d1e844838e2cb4a2eaac3c67d2b data/bonappetit/recipe/blood_orange_cake_from_slices.json
 177098b202428bcd8a5bbc59966b9d20e027ca86 data/bonappetit/recipe/blood_orange_cake_slice.json

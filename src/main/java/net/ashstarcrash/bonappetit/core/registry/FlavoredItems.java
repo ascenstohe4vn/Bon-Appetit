@@ -98,7 +98,7 @@ public class FlavoredItems {
 
         BANANA("banana", FlavorIngredient.of(TagOrItem.tag(FOODS_BANANA)),
                 () -> AGILITY,
-                cake(), gummy(0, 100)),
+                popsicle(), cake(), gummy(0, 100)),
 
         CHERRY("cherry", FlavorIngredient.of(TagOrItem.tag(FOODS_CHERRY)),
                 () -> TWIN_STRIKE,
