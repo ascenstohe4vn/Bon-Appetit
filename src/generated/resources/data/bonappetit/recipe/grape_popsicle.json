@@ -14,7 +14,7 @@
   },
   "pattern": [
     " FF",
-    "SFF",
+    "IFF",
     "SI "
   ],
   "result": {
