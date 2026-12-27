@@ -51,7 +51,7 @@ public class FlavoredRecipeProvider {
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, resultFood.asItemLike(), 2)
                 .pattern(" FF")
-                .pattern("SFF")
+                .pattern("IFF")
                 .pattern("SI ")
                 .define('F', fruitIngredient)
                 .define('I', Items.ICE)
