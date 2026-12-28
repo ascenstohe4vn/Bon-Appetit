@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "F": {
-      "tag": "c:foods/coconut"
+      "item": "bonappetit:coconut_slice"
     },
     "I": {
       "item": "minecraft:ice"

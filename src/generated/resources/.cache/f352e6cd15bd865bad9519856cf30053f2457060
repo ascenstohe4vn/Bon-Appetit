@@ -1,5 +1,6 @@
-// 1.21.1	2026-12-20T15:03:54.899147555	Item Models: bonappetit
+// 1.21.1	2026-12-27T17:09:34.948120753	Item Models: bonappetit
 ec3c3ea6a4c300bc3d777f48d375957a22f30006 assets/bonappetit/models/item/acorn.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/almond.json
 5953bac818e0925ab2b3cb45857599a494346edf assets/bonappetit/models/item/ambrosia_salad.json
 26d3d8ac0355e8f17e487599b50438337f53a7e1 assets/bonappetit/models/item/apple_cake.json
 7d6c0786636808d4c79d6c4d4fce64126b309b14 assets/bonappetit/models/item/apple_cake_slice.json
@@ -47,6 +48,7 @@ a6e280a10ccc4a670158adbbf17999fb213aac63 assets/bonappetit/models/item/cherries.
 96f3b93136f8c895cffcb86bf8e4b729b37af2ca assets/bonappetit/models/item/cherry_lime_refresher.json
 10224c7425d768501d98434fe5788d1269841faa assets/bonappetit/models/item/cherry_pie.json
 9a23c6c31b99c8fd5f42a953446662fd046ddcb4 assets/bonappetit/models/item/cherry_pie_slice.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/chestnut.json
 6f6b17925171cad11356be7bae9e1f5e9283ab9d assets/bonappetit/models/item/chicken_quesadilla.json
 c317206664eed46644b5b0e29003f4d50b638e8e assets/bonappetit/models/item/chocolate_bar.json
 78bae5ff6c3217152dd547c369071dc16f25b828 assets/bonappetit/models/item/chocolate_milk_bottle.json
@@ -110,6 +112,7 @@ cf97728fec83171bf8e3602f82bb51ce813d2880 assets/bonappetit/models/item/grapes.js
 ec50d3e876f8c0e6e9e1ab12266bec894e26e0b4 assets/bonappetit/models/item/green_apple.json
 e0880d68e545f353c867792fab397a024324314d assets/bonappetit/models/item/green_tea_leaves.json
 351b976f224460749025bb3396311e7e0038fe9b assets/bonappetit/models/item/grove_dango.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/hazelnut.json
 bbbb321e5ee0d7c9fb94ff9f6d402c0d81061daf assets/bonappetit/models/item/honey_apple.json
 c0673d4666a2ac4794a22632ea95cb1f90e45a63 assets/bonappetit/models/item/horchata.json
 456762ee53bf06cf9b9fff10df4d15e6807f6a4d assets/bonappetit/models/item/jerky.json
@@ -173,7 +176,9 @@ ad26b1fa9eb8d666671e409098b84a367acb6a9e assets/bonappetit/models/item/orange_sh
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/peach_gummy.json
 d1583204139e414d431afcaa26d738dc84f876cc assets/bonappetit/models/item/peach_milk_bottle.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/peach_popsicle.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/peanut.json
 43d8cf6c88737be341bbf2051af1b6f73ffe6283 assets/bonappetit/models/item/pear.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/pecan.json
 42800379573de15fb41e6938c79258b8afda22be assets/bonappetit/models/item/pie_crust.json
 b39e21bdb97ceaadc00fd68dcddc48ba5b1341ec assets/bonappetit/models/item/pineapple.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/pineapple_cake.json
@@ -182,6 +187,7 @@ b39e21bdb97ceaadc00fd68dcddc48ba5b1341ec assets/bonappetit/models/item/pineapple
 3c48fb0f099d0af8d2f7261ca36a66d985bd7300 assets/bonappetit/models/item/pink_lady.json
 0b9162aa47c47b581edfed573f657197665a72a5 assets/bonappetit/models/item/pink_lemonade.json
 f282c9141436d1b979356b3575adf45d46b77a73 assets/bonappetit/models/item/pink_limeade.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/pistachio.json
 0104bc00122d31899425e04b5b3ad246614f7424 assets/bonappetit/models/item/plain_cookie.json
 1c0ef38323b0d3389f7f83950c3182dd66a9c4d3 assets/bonappetit/models/item/pomegranate.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/pomegranate_gummy.json
@@ -198,6 +204,13 @@ cb88b9f8a1c6fd1cda56f8dc6df5bb74eaf0186b assets/bonappetit/models/item/raisins.j
 5ce9a4a9f3e6d22ce5503f4858d84f6c62cfce4d assets/bonappetit/models/item/raw_corn_tortilla.json
 f8d8e57bbb499f6d8c60a30860b6bf94a76105d7 assets/bonappetit/models/item/rice.json
 8663a1925dc1375d3a2bf1e0031b00231f4e6871 assets/bonappetit/models/item/roasted_acorn.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_almond.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_chestnut.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_hazelnut.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_peanut.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_pecan.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_pistachio.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/roasted_walnut.json
 f1486aebe345511d648a87f836711568cf7c7009 assets/bonappetit/models/item/snickerdoodle.json
 3b63e2edbe7daba103dd6a7dae8c6fe814bc76e9 assets/bonappetit/models/item/spongecake.json
 2da4d84390afaec4801d310c410e570c6c404138 assets/bonappetit/models/item/stollen.json
@@ -208,7 +221,10 @@ f1486aebe345511d648a87f836711568cf7c7009 assets/bonappetit/models/item/snickerdo
 2442b8ba01689f5af325307dcd3dcdb875439d4b assets/bonappetit/models/item/sunrise_dango.json
 d35b9205fb6ba9b80eab51d7b0e07f242467e2f5 assets/bonappetit/models/item/tisane.json
 a7940b93b67e59ee36769440f58d3563487c3297 assets/bonappetit/models/item/twilight_dango.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/vanilla_gummy.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/vanilla_popsicle.json
 050b60b264fdbd758d07b972c5f514c4c3cf5966 assets/bonappetit/models/item/wafer.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/walnut.json
 a7991f09ebcbcde65fa6ed038110455dd16c19c2 assets/bonappetit/models/item/water_mug.json
 784638f0f08bfd4072e031cb116b5e6d34367403 assets/bonappetit/models/item/winged_golden_strawberry.json
 64640a869911af1f3e25fbd2515f5c174cfd65d5 assets/bonappetit/models/item/winged_strawberry.json

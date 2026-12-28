@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pistachio": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bonappetit:pistachio"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:roasted_pistachio_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pistachio"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:roasted_pistachio_from_campfire_cooking"
+    ]
+  }
+}

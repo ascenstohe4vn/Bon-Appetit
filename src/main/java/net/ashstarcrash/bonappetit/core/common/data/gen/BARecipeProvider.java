@@ -7,9 +7,12 @@ import net.ashstarcrash.bonappetit.core.content.blockentity.CookingPotRecipeBook
 import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.registry.BATags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
@@ -159,9 +162,7 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_corn", has(CORN)).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CORN_ON_A_COB.get(), 1).requires(STICK).requires(CORN)
                 .unlockedBy("has_corn", has(CORN)).save(recipeOutput);
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(CORN_KERNELS.get()), RecipeCategory.FOOD, POPCORN.get(), 0.25f, 200).unlockedBy("has_corn", has(CORN)).save(recipeOutput);
-        SimpleCookingRecipeBuilder.smoking(Ingredient.of(CORN_KERNELS.get()), RecipeCategory.FOOD, POPCORN.get(), 0.25f, 100).unlockedBy("has_corn", has(CORN)).save(recipeOutput, "bonappetit:popcorn_from_smoking");
-        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(CORN_KERNELS.get()), RecipeCategory.FOOD, POPCORN.get(), 0.25f, 600).unlockedBy("has_corn", has(CORN)).save(recipeOutput, "bonappetit:popcorn_from_campfire_cooking");
+        allCooking(recipeOutput, CORN_KERNELS.get(), POPCORN.get(), 0.25F);
         CookingPotRecipeBuilder.cookingPotRecipe(POPCORN, 1, 100, 0.5f, null)
                 .addIngredient(CORN_KERNELS)
                 .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
@@ -170,6 +171,16 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ONION_SLICE.get(), 2).requires(ONION)
                 .unlockedBy("has_onion", has(ONION)).save(recipeOutput);
+
+        allCooking(recipeOutput, ACORN.get(), ROASTED_ACORN.get(), 0.25F);
+        allCooking(recipeOutput, ALMOND.get(), ROASTED_ALMOND.get(), 0.25F);
+        allCooking(recipeOutput, CHESTNUT.get(), ROASTED_CHESTNUT.get(), 0.25F);
+        allCooking(recipeOutput, HAZELNUT.get(), ROASTED_HAZELNUT.get(), 0.25F);
+        allCooking(recipeOutput, PEANUT.get(), ROASTED_PEANUT.get(), 0.25F);
+        allCooking(recipeOutput, PECAN.get(), ROASTED_PECAN.get(), 0.25F);
+        allCooking(recipeOutput, PISTACHIO.get(), ROASTED_PISTACHIO.get(), 0.25F);
+        allCooking(recipeOutput, WALNUT.get(), ROASTED_WALNUT.get(), 0.25F);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CINNAMON_DUST.get(), 2).requires(CINNAMON_STICKS)
                 .unlockedBy("has_cinnamon_sticks", has(CINNAMON_STICKS)).save(recipeOutput);
 
@@ -241,7 +252,7 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
         SpecialRecipeBuilder.special(TisaneRecipe::new).save(recipeOutput, ModUtil.BA.asResource("tisane"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BLOSSOM_DANGO.get())
-                .requires(BATags.Items.FOODS_CHERRY).requires(BATags.Items.FOODS_TEA_LEAVES_MATCHA)
+                .requires(BATags.Items.FOODS_CHERRY).requires(BATags.Items.MATCHA)
                 .requires(RICE.get()).requires(RICE.get()).requires(RICE.get()).requires(STICK)
                 .unlockedBy("has_rice", has(RICE.get())).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GROVE_DANGO.get())
@@ -249,7 +260,7 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(RICE.get()).requires(RICE.get()).requires(RICE.get()).requires(STICK)
                 .unlockedBy("has_rice", has(RICE.get())).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, TWILIGHT_DANGO.get())
-                .requires(BATags.Items.FOODS_GRAPE).requires(BATags.Items.FOODS_TEA_LEAVES_GREEN)
+                .requires(BATags.Items.FOODS_GRAPE).requires(BATags.Items.TEA_LEAVES_GREEN)
                 .requires(RICE.get()).requires(RICE.get()).requires(RICE.get()).requires(STICK)
                 .unlockedBy("has_rice", has(RICE.get())).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, SUNRISE_DANGO.get())
@@ -286,5 +297,23 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .build(recipeOutput, "bonappetit:rabbit_stew_from_cooking");
 
         FlavoredRecipeProvider.buildRecipes(recipeOutput);
+    }
+
+    private static void allCooking(RecipeOutput output, ItemLike input, ItemLike result, float xp) {
+        allCooking(output, input, result, xp, 200);
+    }
+
+    private static void allCooking(RecipeOutput output, ItemLike input, ItemLike result, float xp, int furnaceTicks) {
+        ResourceLocation resultKey = BuiltInRegistries.ITEM.getKey(result.asItem());
+        String unlock = "has_" + BuiltInRegistries.ITEM.getKey(input.asItem()).getPath();
+        String prefix = resultKey.getNamespace() + ":" + resultKey.getPath();
+        Ingredient ingredient = Ingredient.of(input);
+
+        SimpleCookingRecipeBuilder.smelting(ingredient, RecipeCategory.FOOD, result, xp, furnaceTicks)
+                .unlockedBy(unlock, has(input)).save(output);
+        SimpleCookingRecipeBuilder.smoking(ingredient, RecipeCategory.FOOD, result, xp, furnaceTicks / 2)
+                .unlockedBy(unlock, has(input)).save(output, prefix + "_from_smoking");
+        SimpleCookingRecipeBuilder.campfireCooking(ingredient, RecipeCategory.FOOD, result, xp, furnaceTicks * 3)
+                .unlockedBy(unlock, has(input)).save(output, prefix + "_from_campfire_cooking");
     }
 }

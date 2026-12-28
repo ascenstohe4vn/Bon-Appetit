@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_corn": {
+    "has_corn_kernels": {
       "conditions": {
         "items": [
           {
-            "items": "bonappetit:corn"
+            "items": "bonappetit:corn_kernels"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_corn"
+      "has_corn_kernels"
     ]
   ],
   "rewards": {

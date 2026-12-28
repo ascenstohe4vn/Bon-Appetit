@@ -1,19 +1,19 @@
 {
   "values": [
     {
-      "id": "#c:foods/tea_leaves/green",
+      "id": "#c:tea_leaves/green",
       "required": false
     },
     {
-      "id": "#c:foods/tea_leaves/yellow",
+      "id": "#c:tea_leaves/yellow",
       "required": false
     },
     {
-      "id": "#c:foods/tea_leaves/black",
+      "id": "#c:tea_leaves/black",
       "required": false
     },
     {
-      "id": "#c:foods/tea_leaves/matcha",
+      "id": "#c:matcha",
       "required": false
     }
   ]

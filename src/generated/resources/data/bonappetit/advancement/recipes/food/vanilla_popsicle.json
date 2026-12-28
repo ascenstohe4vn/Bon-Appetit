@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:vanilla_popsicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vanilla_popsicle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:foods/vanilla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vanilla_popsicle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:vanilla_popsicle"
+    ]
+  }
+}
