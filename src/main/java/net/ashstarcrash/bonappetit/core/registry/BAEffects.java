@@ -20,7 +20,7 @@ public class BAEffects {
     public static final DeferredHolder<MobEffect, NuzlockeEffect> NUZLOCKE = EFFECTS.register("nuzlocke", () -> new NuzlockeEffect(MobEffectCategory.HARMFUL, 0x000000));
     public static final DeferredHolder<MobEffect, FervorEffect> FERVOR = EFFECTS.register("fervor", FervorEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> AGILITY = EFFECTS.register("agility", () -> new AgilityEffect(MobEffectCategory.BENEFICIAL, 0xFCF5CA)
-            .addAttributeModifier(Attributes.MOVEMENT_SPEED, ModUtil.BA.asResource("effect.agility.movement_speed"), 0.025F, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, ModUtil.BA.asResource("effect.agility.movement_speed"), 0.005F, AttributeModifier.Operation.ADD_VALUE));
     public static final DeferredHolder<MobEffect, MobEffect> RESONANCE = EFFECTS.register("resonance", () -> new ResonanceEffect(MobEffectCategory.NEUTRAL, 0xFCF5CA)
             .addAttributeModifier(Attributes.ARMOR, ModUtil.BA.asResource("effect.resonance.armor"), 1.0F, AttributeModifier.Operation.ADD_VALUE));
     public static final DeferredHolder<MobEffect, MobEffect> DISSONANCE = EFFECTS.register("dissonance", () -> new DissonanceEffect(MobEffectCategory.NEUTRAL, 0xE8FED8)

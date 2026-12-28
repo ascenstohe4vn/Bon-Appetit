@@ -6,6 +6,8 @@ import net.ashstarcrash.bonappetit.core.common.event.*;
 import net.ashstarcrash.bonappetit.core.content.blockentity.CopperTankEntity;
 import net.ashstarcrash.bonappetit.core.registry.*;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;

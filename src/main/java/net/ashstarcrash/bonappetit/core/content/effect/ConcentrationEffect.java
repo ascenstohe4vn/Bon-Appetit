@@ -10,7 +10,9 @@ import org.jetbrains.annotations.NotNull;
  * It also increases projectile velocity and damage
 \*/
 public class ConcentrationEffect extends MobEffect {
-    public ConcentrationEffect() {super(MobEffectCategory.BENEFICIAL, 0xF5A332);}
+    public ConcentrationEffect() {
+        super(MobEffectCategory.BENEFICIAL, 0xF5A332);
+    }
 
     @Override
     public boolean applyEffectTick(@NotNull LivingEntity entity, int amplifier) {

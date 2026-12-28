@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class NuzlockeEffect extends MobEffect {
     private static final ResourceLocation MODIFIER_ID = ModUtil.BA.asResource("effect.nuzlocke.max_health");
-
     public NuzlockeEffect(MobEffectCategory category, int color) {
         super(category, color);
     }

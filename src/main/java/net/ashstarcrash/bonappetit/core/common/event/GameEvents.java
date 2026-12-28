@@ -203,7 +203,7 @@ public class GameEvents {
             DamageSource source = event.getSource();
 
             if (source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getOwner() == skeleton) {
-                //skeleton.spawnAtLocation(BAItems.MUSIC_DISC_PLACEHOLDER.get());
+                // TODO: skeleton.spawnAtLocation(BAItems.MUSIC_DISC_PLACEHOLDER.get());
             }
         }
     }
