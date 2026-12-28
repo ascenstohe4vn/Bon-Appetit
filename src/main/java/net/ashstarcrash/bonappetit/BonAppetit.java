@@ -69,6 +69,8 @@ public class BonAppetit {
     @SubscribeEvent
     public void modifyComponents(ModifyDefaultComponentsEvent event) {
         event.modify(Items.COOKIE, builder -> builder.set(DataComponents.FOOD, new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).fast().build()));
+        event.modify(Items.GLISTERING_MELON_SLICE, builder -> builder.set(DataComponents.FOOD, new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).effect(
+                () -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build()));
         event.modify(Items.CAKE, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
         event.modifyMatching(Item::hasCraftingRemainingItem, builder -> builder.remove(DataComponents.BUCKET_ENTITY_DATA));
     }
