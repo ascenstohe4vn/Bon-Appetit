@@ -38,6 +38,9 @@ public class BABlocks {
     public static final DeferredBlock<Block> GRAPEFRUIT_VINE = registerBlockNoItem("grapefruit_vine", () -> new GrapefruitVineBlock(BlockBehaviour.Properties.ofFullCopy(WHEAT).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ).instabreak().noCollission().sound(SoundType.WEEPING_VINES)));
     public static final DeferredBlock<Block> POMEGRANATE_BLOCK = registerBlockNoItem("pomegranate_block", () -> new PomegranateBlock(BlockBehaviour.Properties.ofFullCopy(COCOA).randomTicks().sound(SoundType.NETHER_WART)));
 
+    public static final DeferredBlock<Block> BLOOD_ORANGE_MARMALADE_BLOCK = registerBlock("blood_orange_marmalade_block",
+            () -> new BloodOrangeMarmaladeBlock(BlockBehaviour.Properties.ofFullCopy(HONEY_BLOCK)));
+
     public static final DeferredBlock<Block> PANETTONE = BLOCKS.register("panettone",
             () -> new BAFlavorCakeBlock(BAFoodProperties.PANETTONE, BlockBehaviour.Properties.ofFullCopy(CAKE)));
     public static final DeferredBlock<Block> STOLLEN = BLOCKS.register("stollen",

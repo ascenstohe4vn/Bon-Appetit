@@ -4,6 +4,7 @@ import net.ashstarcrash.bonappetit.compat.ModUtil;
 import net.ashstarcrash.bonappetit.core.common.data.recipe.CookingPotRecipeBuilder;
 import net.ashstarcrash.bonappetit.core.common.data.recipe.TisaneRecipe;
 import net.ashstarcrash.bonappetit.core.content.blockentity.CookingPotRecipeBookTab;
+import net.ashstarcrash.bonappetit.core.registry.BABlocks;
 import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.registry.BATags;
 import net.minecraft.core.HolderLookup;
@@ -191,6 +192,11 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .setRecipeBookTab(CookingPotRecipeBookTab.SWEETS)
                 .unlockedBy("has_sugar", has(SUGAR))
                 .build(recipeOutput, "bonappetit:caramel_from_cooking");
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK.get(), 1).pattern("##").pattern("##")
+                .define('#', BLOOD_ORANGE_MARMALADE_BOTTLE.get()).unlockedBy("has_blood_orange_marmalade_bottle", has(BLOOD_ORANGE_MARMALADE_BOTTLE)).save(recipeOutput);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BLOOD_ORANGE_MARMALADE_BOTTLE.get(), 4).requires(BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK).requires(GLASS_BOTTLE).requires(GLASS_BOTTLE).requires(GLASS_BOTTLE).requires(GLASS_BOTTLE)
+                .unlockedBy("has_blood_orange_marmalade_block", has(BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK)).save(recipeOutput);
 
         //meals
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, JOCKEY_SANDWICH.get(), 1).requires(BREAD).requires(COOKED_CHICKEN).requires(JERKY).requires(POTATO).requires(BROWN_MUSHROOM)

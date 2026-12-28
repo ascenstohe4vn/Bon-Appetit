@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bonappetit:item/blood_orange_marmalade_bottle"
+  }
+}

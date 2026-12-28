@@ -35,6 +35,7 @@ public class BABlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(BABlocks.COPPER_TANK.get());
+        dropSelf(BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK.get());
         dropSelf(BABlocks.COCHINEAL_SPONGECAKE.get());
         dropCake(Blocks.CAKE, BAItems.CAKE_SLICE.get());
         for (FlavoredItems.Flavor flavor : FlavoredItems.Flavor.values()) {

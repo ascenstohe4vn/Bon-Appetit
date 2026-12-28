@@ -84,6 +84,9 @@ public class BAFoodProperties {
             .nutrition(6).saturationModifier(0.375F)
             .effect(() -> new MobEffectInstance(ABSORPTION, 150, 0), 1F)
             .effect(() -> new MobEffectInstance(VIGOR, 200, 0), 1F).build();
+    public static final FoodProperties BLOOD_ORANGE_MARMALADE_BOTTLE = (new FoodProperties.Builder())
+            .nutrition(6).saturationModifier(0.2F)
+            .effect(() -> new MobEffectInstance(NUZLOCKE, 6000, 0), 1F).build();
     public static final FoodProperties CANDIED_LIME_SLICE = (new FoodProperties.Builder())
             .nutrition(3).saturationModifier(0.35f).build();
     public static final FoodProperties JERKY = (new FoodProperties.Builder())

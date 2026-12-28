@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-27T17:09:34.948120753	Item Models: bonappetit
+// 1.21.1	2026-12-28T01:39:27.301198565	Item Models: bonappetit
 ec3c3ea6a4c300bc3d777f48d375957a22f30006 assets/bonappetit/models/item/acorn.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/almond.json
 5953bac818e0925ab2b3cb45857599a494346edf assets/bonappetit/models/item/ambrosia_salad.json
@@ -25,6 +25,8 @@ c2dcab64d245688529698264c3369795f90fdf70 assets/bonappetit/models/item/black_tea
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_cake.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_cake_slice.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_gummy.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_marmalade_block.json
+6fd7baa08a8ea6b046f033014004f87a0249f30d assets/bonappetit/models/item/blood_orange_marmalade_bottle.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_pie.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_pie_slice.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_popsicle.json

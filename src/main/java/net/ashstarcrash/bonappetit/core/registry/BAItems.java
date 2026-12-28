@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.HoneyBottleItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
@@ -159,6 +160,7 @@ public class BAItems {
             .effect(new MobEffectInstance(BAEffects.CONCENTRATION, 250, 0), 1.0F).build())));
     public static final DeferredItem<Item> ORANGE_SHERBET = ITEMS.register("orange_sherbet", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f)
             .effect(new MobEffectInstance(BAEffects.CONCENTRATION, 300, 0), 1.0F).build())));
+    public static final DeferredItem<Item> BLOOD_ORANGE_MARMALADE_BOTTLE = ITEMS.register("blood_orange_marmalade_bottle", () -> new HoneyBottleItem(new Item.Properties().food(BAFoodProperties.BLOOD_ORANGE_MARMALADE_BOTTLE)));
     public static final DeferredItem<Item> DRIED_BANANA = ITEMS.register("dried_banana", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.35f).build())));
     public static final DeferredItem<Item> BANANA_BREAD = ITEMS.register("banana_bread", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.65f).build())));
     public static final DeferredItem<Item> CANDIED_LIME_SLICE = ITEMS.register("candied_lime_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.CANDIED_LIME_SLICE)));

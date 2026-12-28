@@ -36,6 +36,7 @@ public class BABlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         pomegranateBlock(POMEGRANATE_BLOCK.get());
+        marmaladeBlock(BLOOD_ORANGE_MARMALADE_BLOCK);
         simpleBlock(PANETTONE.get());
         simpleBlock(STOLLEN.get());
         horizontalBlock(COCHINEAL_SPONGECAKE.get(), models().getExistingFile(modLoc("block/cochineal_spongecake")));
@@ -98,6 +99,20 @@ public class BABlockStateProvider extends BlockStateProvider {
                         .build()
         );
     }
+
+    public void marmaladeBlock(DeferredBlock<?> deferredBlock) {
+        Block block = deferredBlock.get();
+        ResourceLocation texture = safeBlockTexture(block, "");
+        ModelFile model = models().withExistingParent(modLoc(name(block)).toString(), mcLoc("block/honey_block"))
+                .texture("up", texture)
+                .texture("down", texture)
+                .texture("side", texture)
+                .texture("particle", texture)
+                .renderType("translucent");
+
+        simpleBlockWithItem(block, model);
+    }
+
     public void pomegranateBlock(Block block) {
         this.getVariantBuilder(block).forAllStates(state -> {
             Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);

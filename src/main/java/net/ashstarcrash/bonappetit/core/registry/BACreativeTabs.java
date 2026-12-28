@@ -247,13 +247,15 @@ public class BACreativeTabs {
         output.accept(CORN_TORTILLA);
         output.accept(CORNBREAD);
         output.accept(ONION_RINGS);
+        output.accept(BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK);
+        output.accept(BLOOD_ORANGE_MARMALADE_BOTTLE);
         output.accept(DRIED_BANANA);
         output.accept(BANANA_BREAD);
         output.accept(RAISINS);
         output.accept(DRIED_DRAGON_FRUIT);
         output.accept(JERKY);
 
-        // intermediate meals (multi-fruit)
+        // intermediate meals
         output.accept(CHICKEN_QUESADILLA);
         output.accept(JOCKEY_SANDWICH);
 
@@ -312,7 +314,7 @@ public class BACreativeTabs {
         output.accept(SPONGECAKE);
         if (ModUtil.AT.isLoaded()) output.accept(COCHINEAL_SPONGECAKE);
     }
-    
+
     private static void addDrinks(CreativeModeTab.Output output) {
         // water
         output.accept(WATER_MUG);
