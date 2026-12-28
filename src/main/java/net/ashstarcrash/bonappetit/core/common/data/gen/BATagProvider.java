@@ -64,8 +64,7 @@ public class BATagProvider {
             this.tag(FOODS_POMEGRANATE)
                     .add(POMEGRANATE.get());
             this.tag(FOODS_COCONUT)
-                    .add(COCONUT.get())
-                    .add(COCONUT_SLICE.get());
+                    .add(COCONUT.get());
 
             this.tag(FOODS_CITRUS)
                     .addOptionalTag(FOODS_GRAPEFRUIT)
@@ -78,24 +77,46 @@ public class BATagProvider {
                     .add(APRICOT.get())
                     .add(PEACH.get());
 
-            this.tag(FOODS_VANILLA)
-                    .addOptional(ModUtil.N.asResource("dried_vanilla_pods"));
-            this.tag(FOODS_TEA_LEAVES_GREEN)
+            this.tag(FOODS_RAW_NUT)
+                    .add(ACORN.get())
+                    .add(ALMOND.get())
+                    .add(CHESTNUT.get())
+                    .add(HAZELNUT.get())
+                    .add(PEANUT.get())
+                    .add(PECAN.get())
+                    .add(PISTACHIO.get())
+                    .add(WALNUT.get());
+            this.tag(FOODS_COOKED_NUT)
+                    .add(ROASTED_ACORN.get())
+                    .add(ROASTED_ALMOND.get())
+                    .add(ROASTED_CHESTNUT.get())
+                    .add(ROASTED_HAZELNUT.get())
+                    .add(ROASTED_PEANUT.get())
+                    .add(ROASTED_PECAN.get())
+                    .add(ROASTED_PISTACHIO.get())
+                    .add(ROASTED_WALNUT.get());
+            this.tag(FOODS_NUT)
+                    .addTag(FOODS_RAW_NUT)
+                    .addTag(FOODS_COOKED_NUT);
+            this.tag(TEA_LEAVES_GREEN)
                     .add(GREEN_TEA_LEAVES.get());
-            this.tag(FOODS_TEA_LEAVES_YELLOW)
+            this.tag(TEA_LEAVES_YELLOW)
                     .add(YELLOW_TEA_LEAVES.get());
-            this.tag(FOODS_TEA_LEAVES_BLACK)
+            this.tag(TEA_LEAVES_BLACK)
                     .add(BLACK_TEA_LEAVES.get());
-            this.tag(FOODS_TEA_LEAVES_MATCHA);
-            this.tag(FOODS_TEA_LEAVES)
-                    .addOptionalTag(FOODS_TEA_LEAVES_GREEN)
-                    .addOptionalTag(FOODS_TEA_LEAVES_YELLOW)
-                    .addOptionalTag(FOODS_TEA_LEAVES_BLACK)
-                    .addOptionalTag(FOODS_TEA_LEAVES_MATCHA);
+            this.tag(MATCHA);
+            this.tag(TEA_LEAVES)
+                    .addOptionalTag(TEA_LEAVES_GREEN)
+                    .addOptionalTag(TEA_LEAVES_YELLOW)
+                    .addOptionalTag(TEA_LEAVES_BLACK)
+                    .addOptionalTag(MATCHA);
             this.tag(CROPS_COFFEE)
                     .add(COFFEE_CHERRIES.get());
             this.tag(FOODS_COFFEE_BEANS)
                     .add(COFFEE_BEANS.get());
+
+            this.tag(FOODS_VANILLA)
+                    .addOptional(ModUtil.N.asResource("dried_vanilla_pods"));
 
 
 
@@ -247,7 +268,8 @@ public class BATagProvider {
 
             this.tag(FOODS_VEGETABLE)
                     .add(CORN.get())
-                    .add(CORN_ON_A_COB.get());
+                    .add(ONION.get())
+                    .add(PUMPKIN_SLICE.get());
 
             this.tag(FOODS_RAW_MEAT);
             this.tag(FOODS_COOKED_MEAT)

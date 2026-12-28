@@ -108,7 +108,7 @@ public class FlavoredItems {
                 () -> REFLECTION, // TODO placeholder effect
                 cookie(), popsicle(), pie(), gummy(2, 150)),
 
-        COCONUT("coconut", FlavorIngredient.of(TagOrItem.tag(FOODS_COCONUT)),
+        COCONUT("coconut", FlavorIngredient.of(TagOrItem.tag(FOODS_COCONUT), TagOrItem.item(() -> COCONUT_SLICE)),
                 () -> RAMPART,
                 cookie(), popsicle(), gummy(2, 200)),
 
@@ -132,6 +132,7 @@ public class FlavoredItems {
                 () -> DISSONANCE,
                 cookie(), popsicle(), pie(), cake(), gummy(9, 20)),
 
+        // TODO: give mango an effect.
         MANGO("mango", FlavorIngredient.of(TagOrItem.tag(FOODS_MANGO)),
                 null,
                 plain(ItemType.POPSICLE), plain(ItemType.PIE), plain(ItemType.GUMMY)),
@@ -166,6 +167,10 @@ public class FlavoredItems {
                 popsicle(), pie(), gummy(4, 100)),
 
         // forages
+        VANILLA("vanilla", FlavorIngredient.of(TagOrItem.tag(FOODS_VANILLA)),
+                () -> null,
+                plain(ItemType.POPSICLE), plain(ItemType.GUMMY)),
+
         COFFEE_CHERRY("coffee_cherry", FlavorIngredient.of(TagOrItem.tag(CROPS_COFFEE)),
                 () -> CAFFEINATED,
                 gummy(2, 100));

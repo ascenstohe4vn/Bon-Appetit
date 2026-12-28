@@ -26,42 +26,44 @@ public class BAItems {
         FlavoredItems.touch();
     }
 
-    //tools
+    // tools
     public static final DeferredItem<PitchforkItem> PITCHFORK = ITEMS.register("pitchfork", () -> new PitchforkItem(new Item.Properties().durability(250).stacksTo(1)));
 
-    //workstations & block items
+    // workstations & block items
     public static final DeferredItem<Item> COOKING_POT = ITEMS.register("cooking_pot", () -> new CookingPotItem(BABlocks.COOKING_POT.get(), new Item.Properties()));
 
-    //serving items
+    // serving items
     public static final DeferredItem<Item> PAPER_PLATE = ITEMS.register("paper_plate", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> GLASS_MUG = ITEMS.register("glass_mug", () -> new GlassMugItem(new Item.Properties()));
     public static final DeferredItem<Item> GLASS_COCKTAIL = ITEMS.register("glass_cocktail", () -> new Item(new Item.Properties()));
 
-    //seeds
+    // seeds
     public static final DeferredItem<Item> POMEGRANATE_SEEDS = ITEMS.register("pomegranate_seeds", () -> new ItemNameBlockItem(BABlocks.POMEGRANATE_BLOCK.get(), new Item.Properties().food(BAFoodProperties.POMEGRANATE_SEEDS)));
     public static final DeferredItem<Item> CORN_KERNELS = ITEMS.register("corn_kernels", () -> new ItemNameBlockItem(BABlocks.CORN_BASE.get(), new Item.Properties()));
 
-    //fruits
+    // fruits
+    public static final DeferredItem<Item> APPLE_SLICE = ITEMS.register("apple_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
+    public static final DeferredItem<Item> GREEN_APPLE = ITEMS.register("green_apple", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+
+    public static final DeferredItem<Item> APRICOT = ITEMS.register("apricot", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+
+    public static final DeferredItem<Item> BANANA = ITEMS.register("banana", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+
     public static final DeferredItem<Item> CHERRIES = ITEMS.register("cherries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
     public static final DeferredItem<Item> GOLDEN_CHERRIES = ITEMS.register("golden_cherries", () -> new Item(new Item.Properties().food(BAFoodProperties.GOLDEN_CHERRIES)));
 
-    public static final DeferredItem<Item> APPLE_SLICE = ITEMS.register("apple_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
-    public static final DeferredItem<Item> GREEN_APPLE = ITEMS.register("green_apple", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> COCONUT = ITEMS.register("coconut", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> COCONUT_SLICE = ITEMS.register("coconut_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
+
+    public static final DeferredItem<Item> DRAGON_FRUIT = ITEMS.register("dragon_fruit", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> DRAGON_FRUIT_SLICE = ITEMS.register("dragon_fruit_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
+
+    public static final DeferredItem<Item> GRAPES = ITEMS.register("grapes", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
 
     public static final DeferredItem<Item> GRAPEFRUIT = ITEMS.register("grapefruit", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
     public static final DeferredItem<Item> GRAPEFRUIT_SLICE = ITEMS.register("grapefruit_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
 
-    public static final DeferredItem<Item> ORANGE = ITEMS.register("orange", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-    public static final DeferredItem<Item> GOLDEN_ORANGE = ITEMS.register("golden_orange", () -> new Item(new Item.Properties().food(BAFoodProperties.GOLDEN_ORANGE)));
-    public static final DeferredItem<Item> ORANGE_SLICE = ITEMS.register("orange_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
-
-    public static final DeferredItem<Item> MANGO = ITEMS.register("mango", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-
-    public static final DeferredItem<Item> APRICOT = ITEMS.register("apricot", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-
-    public static final DeferredItem<Item> PINEAPPLE = ITEMS.register("pineapple", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-
-    public static final DeferredItem<Item> BANANA = ITEMS.register("banana", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> KIWI = ITEMS.register("kiwi", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
 
     public static final DeferredItem<Item> LEMON = ITEMS.register("lemon", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
     public static final DeferredItem<Item> LEMON_SLICE = ITEMS.register("lemon_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
@@ -69,26 +71,22 @@ public class BAItems {
     public static final DeferredItem<Item> LIME = ITEMS.register("lime", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
     public static final DeferredItem<Item> LIME_SLICE = ITEMS.register("lime_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
 
-    public static final DeferredItem<Item> KIWI = ITEMS.register("kiwi", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> MANGO = ITEMS.register("mango", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
 
-    public static final DeferredItem<Item> PEAR = ITEMS.register("pear", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-
-    public static final DeferredItem<Item> GRAPES = ITEMS.register("grapes", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> ORANGE = ITEMS.register("orange", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+    public static final DeferredItem<Item> GOLDEN_ORANGE = ITEMS.register("golden_orange", () -> new Item(new Item.Properties().food(BAFoodProperties.GOLDEN_ORANGE)));
+    public static final DeferredItem<Item> ORANGE_SLICE = ITEMS.register("orange_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
 
     public static final DeferredItem<Item> PEACH = ITEMS.register("peach", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
 
-    public static final DeferredItem<Item> DRAGON_FRUIT = ITEMS.register("dragon_fruit", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
-    public static final DeferredItem<Item> DRAGON_FRUIT_SLICE = ITEMS.register("dragon_fruit_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
+    public static final DeferredItem<Item> PEAR = ITEMS.register("pear", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
+
+    public static final DeferredItem<Item> PINEAPPLE = ITEMS.register("pineapple", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
 
     public static final DeferredItem<Item> POMEGRANATE = ITEMS.register("pomegranate", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT)));
     public static final DeferredItem<Item> POMEGRANATE_SLICE = ITEMS.register("pomegranate_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
 
-    public static final DeferredItem<Item> COCONUT = ITEMS.register("coconut", () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> COCONUT_SLICE = ITEMS.register("coconut_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
-
     // berries
-    public static final DeferredItem<Item> COFFEE_CHERRIES = ITEMS.register("coffee_cherries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
-
     public static final DeferredItem<Item> CRANBERRIES = ITEMS.register("cranberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
 
     public static final DeferredItem<Item> STRAWBERRIES = ITEMS.register("strawberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
@@ -101,30 +99,46 @@ public class BAItems {
     public static final DeferredItem<Item> RASPBERRIES = ITEMS.register("raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
     public static final DeferredItem<Item> BLACK_RASPBERRIES = ITEMS.register("black_raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
 
-    //veggies
+    // veggies
     public static final DeferredItem<Item> ONION = ITEMS.register("onion", () -> new Item(new Item.Properties().food(BAFoodProperties.ONION)));
     public static final DeferredItem<Item> ONION_SLICE = ITEMS.register("onion_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.ONION_SLICE)));
 
     public static final DeferredItem<Item> PUMPKIN_SLICE = ITEMS.register("pumpkin_slice", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())));
 
-    //grains
+    // grains
     public static final DeferredItem<Item> CORN = ITEMS.register("corn", () -> new CornItem(new Item.Properties().food(BAFoodProperties.CORN)));
     public static final DeferredItem<Item> RICE = ITEMS.register("rice", () -> new Item(new Item.Properties().food(BAFoodProperties.RICE)));
 
-    //forages
+    // forages
     public static final DeferredItem<Item> ACORN = ITEMS.register("acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ACORN)));
-    public static final DeferredItem<Item> ROASTED_ACORN = ITEMS.register("roasted_acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.ROASTED_ACORN)));
+    public static final DeferredItem<Item> ALMOND = ITEMS.register("almond", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> CHESTNUT = ITEMS.register("chestnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> HAZELNUT = ITEMS.register("hazelnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> PEANUT = ITEMS.register("peanut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> PECAN = ITEMS.register("pecan", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> PISTACHIO = ITEMS.register("pistachio", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+    public static final DeferredItem<Item> WALNUT = ITEMS.register("walnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_NUT)));
+
+    public static final DeferredItem<Item> ROASTED_ACORN = ITEMS.register("roasted_acorn", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_ALMOND = ITEMS.register("roasted_almond", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_CHESTNUT = ITEMS.register("roasted_chestnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_HAZELNUT = ITEMS.register("roasted_hazelnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_PEANUT = ITEMS.register("roasted_peanut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_PECAN = ITEMS.register("roasted_pecan", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_PISTACHIO = ITEMS.register("roasted_pistachio", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
+    public static final DeferredItem<Item> ROASTED_WALNUT = ITEMS.register("roasted_walnut", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_ROASTED_NUT)));
 
     public static final DeferredItem<Item> GREEN_TEA_LEAVES = ITEMS.register("green_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
     public static final DeferredItem<Item> YELLOW_TEA_LEAVES = ITEMS.register("yellow_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
     public static final DeferredItem<Item> BLACK_TEA_LEAVES = ITEMS.register("black_tea_leaves", () -> new Item(new Item.Properties().food(BAFoodProperties.TEA_LEAVES)));
+    public static final DeferredItem<Item> COFFEE_CHERRIES = ITEMS.register("coffee_cherries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
     public static final DeferredItem<Item> COFFEE_BEANS = ITEMS.register("coffee_beans", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.15f).build())));
 
-    //spices
+    // spices
     public static final DeferredItem<Item> CINNAMON_STICKS = ITEMS.register("cinnamon_sticks", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> CINNAMON_DUST = ITEMS.register("cinnamon_dust", () -> new Item(new Item.Properties()));
 
-    //basic ingredients/meals (<1 fruit)
+    // basic ingredients/meals (<1 fruit)
     public static final DeferredItem<Item> DOUGH = ITEMS.register("dough", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())));
     public static final DeferredItem<Item> PIE_CRUST = ITEMS.register("pie_crust", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4f).build())));
     public static final DeferredItem<Item> WAFER = ITEMS.register("wafer", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2f).build())));
@@ -201,7 +215,7 @@ public class BAItems {
     public static final DeferredItem<Item> CAKE_SLICE = ITEMS.register("cake_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.CAKE_SLICE)));
     public static final DeferredItem<Item> PUMPKIN_PIE_SLICE = ITEMS.register("pumpkin_pie_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.PUMPKIN_PIE_SLICE)));
 
-    //drinks
+    // drinks
     public static final DeferredItem<Item> WATER_MUG = ITEMS.register("water_mug", () -> new BAMugDrinkItem(new Item.Properties()));
     public static final DeferredItem<Item> TISANE = ITEMS.register("tisane", () -> new TisaneItem(new Item.Properties().food(BAFoodProperties.TISANE).component(DataComponents.SUSPICIOUS_STEW_EFFECTS, SuspiciousStewEffects.EMPTY)));
 
@@ -242,6 +256,6 @@ public class BAItems {
     public static final DeferredItem<Item> PINK_LADY = ITEMS.register("pink_lady", () -> new BACocktailDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.PINK_LADY)));
     public static final DeferredItem<Item> CHERRY_LIME_REFRESHER = ITEMS.register("cherry_lime_refresher", () -> new BAMugDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.CHERRY_LIME_REFRESHER)));
 
-    //other
+    // other
     public static final DeferredItem<Item> DRAGON_SHARD = ITEMS.register("dragon_shard", () -> new Item(new Item.Properties()));
 }

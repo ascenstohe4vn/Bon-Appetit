@@ -4,10 +4,8 @@ import com.google.common.collect.ImmutableMap;
 import net.ashstarcrash.bonappetit.BAConfig;
 import net.ashstarcrash.bonappetit.core.common.util.RandomMobEffectInstance;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 import java.util.Map;
 
@@ -16,12 +14,12 @@ import static net.minecraft.world.effect.MobEffects.*;
 import static net.minecraft.world.item.Items.*;
 
 public class BAFoodProperties {
-    //seeds
+    // seeds
     public static final FoodProperties POMEGRANATE_SEEDS = (new FoodProperties.Builder())
             .nutrition(1).saturationModifier(0.0F).fast().alwaysEdible()
             .effect(() -> new MobEffectInstance(SEEDED, 100, 0), 0.8F).build();
 
-    //fruits
+    // fruits
     public static final FoodProperties GENERIC_FRUIT = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.3F).build();
     public static final FoodProperties GENERIC_FRUIT_SLICE = (new FoodProperties.Builder())
@@ -35,11 +33,11 @@ public class BAFoodProperties {
             .effect(() -> new MobEffectInstance(CONCENTRATION, 2400, 0), 1F)
             .effect(() -> new MobEffectInstance(DAMAGE_RESISTANCE, 600, 0), 1F).build();
 
-    //berries
+    // berries
     public static final FoodProperties GENERIC_BERRY = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.1F).build();
 
-    //veggies
+    // veggies
     public static final FoodProperties CORN = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.2F).build();
 
@@ -48,23 +46,25 @@ public class BAFoodProperties {
     public static final FoodProperties ONION_SLICE = new FoodProperties.Builder()
             .nutrition(1).saturationModifier(0.4f).fast().build();
 
-    //grains
+    // grains
     public static final FoodProperties RICE = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.05F).build();
 
-    //tea and coffee
+    // forages
+    public static final FoodProperties GENERIC_NUT = (new FoodProperties.Builder())
+            .nutrition(2).saturationModifier(0.1F).build();
+    public static final FoodProperties ACORN = (new FoodProperties.Builder())
+            .nutrition(2).saturationModifier(0.1F)
+            .effect(() -> new MobEffectInstance(CONFUSION, 300, 0), 0.3F).build();
+
+    public static final FoodProperties GENERIC_ROASTED_NUT = (new FoodProperties.Builder())
+            .nutrition(4).saturationModifier(0.275F).build();
+
     public static final FoodProperties TEA_LEAVES = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.5F)
             .effect(() -> new MobEffectInstance(CONFUSION, 200, 0), 0.75F).build();
 
-    //misc
-    public static final FoodProperties ACORN = (new FoodProperties.Builder())
-            .nutrition(2).saturationModifier(0.1F)
-            .effect(() -> new MobEffectInstance(CONFUSION, 300, 0), 0.3F).build();
-    public static final FoodProperties ROASTED_ACORN = (new FoodProperties.Builder())
-            .nutrition(4).saturationModifier(0.275F).build();
-
-    //basic ingredients/meals (<1 fruit)
+    // basic ingredients/meals (<1 fruit)
     public static final FoodProperties RAW_CORN_TORTILLA = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.2F)
             .effect(() -> new MobEffectInstance(CONFUSION, 100, 0), 0.5f).build();
@@ -98,13 +98,13 @@ public class BAFoodProperties {
             .nutrition(2).saturationModifier(0.2F)
             .effect(() -> new MobEffectInstance(VIGOR, 200, 0), 0.85F).build();
 
-    //intermediate meals (multi-fruit)
+    // intermediate meals (multi-fruit)
     public static final FoodProperties CHICKEN_QUESADILLA = (new FoodProperties.Builder())
             .nutrition(10).saturationModifier(0.8F).build();
     public static final FoodProperties JOCKEY_SANDWICH = (new FoodProperties.Builder())
             .nutrition(11).saturationModifier(0.8F).build();
 
-    //feasts/good meals
+    // feasts / good meals
     public static final FoodProperties JEWELED_RICE_BOWL = (new FoodProperties.Builder())
             .nutrition(12).saturationModifier(1.15F).usingConvertsTo(BOWL)
             .effect(() -> new MobEffectInstance(FLAK, 750, 1), 1f)
@@ -126,7 +126,7 @@ public class BAFoodProperties {
                     new RandomMobEffectInstance.EffectEntry(RESONANCE, 300, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(DISSONANCE, 300, 0, 1.0F)), 1.0F).build();
 
-    //sweets
+    // sweets
     public static final FoodProperties BLOSSOM_DANGO = (new FoodProperties.Builder())
             .nutrition(10).saturationModifier(0.6F)
             .effect(() -> new MobEffectInstance(TWIN_STRIKE, 450, 0), 1F)
@@ -153,14 +153,14 @@ public class BAFoodProperties {
             .nutrition(5).saturationModifier(0.6F)
             .effect(() -> new MobEffectInstance(VIGOR, 300, 0), 1F).build();
 
-    //pies and cake
+    // pies and cake
     public static final FoodProperties CAKE_SLICE = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.1F).fast()
             .effect(() -> new MobEffectInstance(VIGOR, BAConfig.VANILLA_CAKE_EFFECT.get() ? 200 : 0, 0), 1f).build();
     public static final FoodProperties PUMPKIN_PIE_SLICE = (new FoodProperties.Builder())
             .nutrition(2).saturationModifier(0.35F).fast().build();
 
-    //drinks
+    // drinks
     public static final FoodProperties TISANE = (new FoodProperties.Builder())
             .nutrition(6).saturationModifier(0.7F).alwaysEdible()
             .effect(() -> new MobEffectInstance(ABSORPTION, 200, 0), 1.0F).build();
@@ -229,9 +229,6 @@ public class BAFoodProperties {
 
     public static class Compat {
         public static final Map<Item, FoodProperties> VANILLA_EFFECTS = (new ImmutableMap.Builder<Item, FoodProperties>())
-                //.put(GLISTERING_MELON_SLICE, new FoodProperties.Builder()
-                //        .nutrition(4).saturationModifier(0.4F)
-                //        .effect(() -> new MobEffectInstance(REGENERATION, 100), 1F).build())
                 .put(BEETROOT_SOUP, new FoodProperties.Builder().effect(() -> new MobEffectInstance(ROOTED, 600), 1F).build()).build();
         public static final FoodProperties COCHINEAL_SPONGECAKE = (new FoodProperties.Builder())
                 .nutrition(6).saturationModifier(0.65F)
