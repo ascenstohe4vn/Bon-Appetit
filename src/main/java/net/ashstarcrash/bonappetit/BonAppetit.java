@@ -57,12 +57,6 @@ public class BonAppetit {
         BAFeatures.FEATURES.register(modEventBus);
         BALootModifiers.LOOT_MODIFIERS.register(modEventBus);
 
-        NeoForge.EVENT_BUS.register(ReflectionEvent.class);
-        NeoForge.EVENT_BUS.register(ConcentrationEvent.class);
-        NeoForge.EVENT_BUS.register(FervorEvent.class);
-        NeoForge.EVENT_BUS.register(FlakEvent.class);
-        NeoForge.EVENT_BUS.register(DischargeEvent.class);
-        NeoForge.EVENT_BUS.register(VigorEvent.class);
         NeoForgeMod.enableMilkFluid();
         modEventBus.addListener((RegisterCapabilitiesEvent event) -> {event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BABlockEntities.COPPER_TANK.get(), (be, side) -> {if (be instanceof CopperTankEntity tank) {return tank.getTank();}return null;});});
         modContainer.registerConfig(ModConfig.Type.COMMON, BAConfig.SPEC, "bonappetit.toml");

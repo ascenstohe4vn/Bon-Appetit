@@ -6,11 +6,11 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
 /*\
- * Concentration halves all potion effects once it's first applied
- * It also increases projectile velocity and damage
+ * Temporary description!
+ *
 \*/
-public class ConcentrationEffect extends MobEffect {
-    public ConcentrationEffect() {
+public class ZestEffect extends MobEffect {
+    public ZestEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xF5A332);
     }
 

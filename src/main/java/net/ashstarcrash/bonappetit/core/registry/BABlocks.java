@@ -38,6 +38,8 @@ public class BABlocks {
     public static final DeferredBlock<Block> GRAPEFRUIT_VINE = registerBlockNoItem("grapefruit_vine", () -> new GrapefruitVineBlock(BlockBehaviour.Properties.ofFullCopy(WHEAT).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ).instabreak().noCollission().sound(SoundType.WEEPING_VINES)));
     public static final DeferredBlock<Block> POMEGRANATE_BLOCK = registerBlockNoItem("pomegranate_block", () -> new PomegranateBlock(BlockBehaviour.Properties.ofFullCopy(COCOA).randomTicks().sound(SoundType.NETHER_WART)));
 
+    // TODO: molasses_block
+
     public static final DeferredBlock<Block> BLOOD_ORANGE_MARMALADE_BLOCK = registerBlock("blood_orange_marmalade_block",
             () -> new BloodOrangeMarmaladeBlock(BlockBehaviour.Properties.ofFullCopy(HONEY_BLOCK)));
 
@@ -66,12 +68,13 @@ public class BABlocks {
     }
     public static DeferredBlock<BAFlavorCakeBlock> registerFlavorCakes(String name, FoodProperties food) {
         DeferredBlock<BAFlavorCakeBlock> cake = BLOCKS.register(name, () -> new BAFlavorCakeBlock(food, BlockBehaviour.Properties.ofFullCopy(CAKE)));
-        registerBlockItem(name, cake);
+        registerBlockItem(name, cake, new Item.Properties().stacksTo(16));
         registerCandleCakes(name, cake);
         return cake;
     }
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {DeferredBlock<T> toReturn = BLOCKS.register(name, block); registerBlockItem(name, toReturn); return toReturn;}
     private static <T extends Block> DeferredBlock<T> registerBlockNoItem(String name, Supplier<T> block) {return BLOCKS.register(name, block);}
     private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {BAItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())); }
+    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block, Item.Properties properties) {BAItems.ITEMS.register(name, () -> new BlockItem(block.get(), properties)); }
     public static void register(IEventBus eventBus) {BLOCKS.register(eventBus);}
 }

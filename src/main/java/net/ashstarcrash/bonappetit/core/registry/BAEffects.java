@@ -16,7 +16,7 @@ public class BAEffects {
 
     public static final DeferredHolder<MobEffect, TwinStrikeEffect> TWIN_STRIKE = EFFECTS.register("twin_strike", TwinStrikeEffect::new);
     public static final DeferredHolder<MobEffect, ReflectionEffect> REFLECTION = EFFECTS.register("reflection", ReflectionEffect::new);
-    public static final DeferredHolder<MobEffect, ConcentrationEffect> CONCENTRATION = EFFECTS.register("concentration", ConcentrationEffect::new);
+    public static final DeferredHolder<MobEffect, ZestEffect> ZEST = EFFECTS.register("zest", ZestEffect::new);
     public static final DeferredHolder<MobEffect, NuzlockeEffect> NUZLOCKE = EFFECTS.register("nuzlocke", () -> new NuzlockeEffect(MobEffectCategory.HARMFUL, 0x000000));
     public static final DeferredHolder<MobEffect, FervorEffect> FERVOR = EFFECTS.register("fervor", FervorEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> AGILITY = EFFECTS.register("agility", () -> new AgilityEffect(MobEffectCategory.BENEFICIAL, 0xFCF5CA)

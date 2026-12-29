@@ -17,7 +17,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @EventBusSubscriber(modid = BonAppetit.ID)
 public class FlakEvent {
-
     @SubscribeEvent
     public static void onEntityDamage(LivingIncomingDamageEvent event) {
         LivingEntity entity = event.getEntity();

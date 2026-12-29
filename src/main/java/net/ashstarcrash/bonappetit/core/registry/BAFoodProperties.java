@@ -30,7 +30,7 @@ public class BAFoodProperties {
             .effect(() -> new MobEffectInstance(TWIN_STRIKE, 1200, 1), 1F).build();
     public static final FoodProperties GOLDEN_ORANGE = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(1.1F)
-            .effect(() -> new MobEffectInstance(CONCENTRATION, 2400, 0), 1F)
+            .effect(() -> new MobEffectInstance(ZEST, 2400, 0), 1F)
             .effect(() -> new MobEffectInstance(DAMAGE_RESISTANCE, 600, 0), 1F).build();
 
     // berries
@@ -118,14 +118,14 @@ public class BAFoodProperties {
             .nutrition(7).saturationModifier(0.8F)
             .effect(() -> new RandomMobEffectInstance(
                     new RandomMobEffectInstance.EffectEntry(REFLECTION, 200, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(CONCENTRATION, 200, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(ZEST, 200, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(RESONANCE, 200, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(DISSONANCE, 200, 0, 1.0F)), 1.0F).build();
     public static final FoodProperties STOLLEN = new FoodProperties.Builder()
             .nutrition(9).saturationModifier(0.9F)
             .effect(() -> new RandomMobEffectInstance(
                     new RandomMobEffectInstance.EffectEntry(REFLECTION, 300, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(CONCENTRATION, 300, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(ZEST, 300, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(RESONANCE, 300, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(DISSONANCE, 300, 0, 1.0F)), 1.0F).build();
 
@@ -150,7 +150,7 @@ public class BAFoodProperties {
             .nutrition(10).saturationModifier(0.6F)
             .effect(() -> new MobEffectInstance(FLAK, 450, 0), 1F)
             .effect(() -> new MobEffectInstance(RESONANCE, 450, 0), 1F)
-            .effect(() -> new MobEffectInstance(CONCENTRATION, 450, 0), 1F)
+            .effect(() -> new MobEffectInstance(ZEST, 450, 0), 1F)
             .effect(() -> new MobEffectInstance(VIGOR, 300, 0), 1F).build();
     public static final FoodProperties SPONGECAKE = (new FoodProperties.Builder())
             .nutrition(5).saturationModifier(0.6F)

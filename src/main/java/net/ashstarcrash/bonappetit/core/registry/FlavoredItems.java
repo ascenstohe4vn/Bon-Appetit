@@ -142,7 +142,7 @@ public class FlavoredItems {
                 popsicle(), pie(), gummy(0, 1)),
 
         ORANGE("orange", FlavorIngredient.of(TagOrItem.tag(FOODS_ORANGE), TagOrItem.item(() -> ORANGE_SLICE)),
-                () -> CONCENTRATION,
+                () -> ZEST,
                 popsicle(), pie(), cake(), gummy(0, 100)),
 
         BLOOD_ORANGE("blood_orange", FlavorIngredient.of(TagOrItem.tag(FOODS_BLOOD_ORANGE)),
@@ -341,7 +341,7 @@ public class FlavoredItems {
         POPSICLE(3, 0.3F, false, "_popsicle", 0, 300, null),
         PIE(8, 0.5F, false, "_pie", 1, 900,
                 new SliceForm("_pie_slice", 2, 0.5F, true, 1, 200)),
-        CAKE(0, 0F, false, "_cake", 0, 200,
+        CAKE(2, 0.1F, false, "_cake", 0, 200,
                 new SliceForm("_cake_slice", 2, 0.1F, true, 0, 200));
 
         public final int nutrition;

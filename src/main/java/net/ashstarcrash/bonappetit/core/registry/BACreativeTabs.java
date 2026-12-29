@@ -233,7 +233,8 @@ public class BACreativeTabs {
 
         altTabAccept(output, SUGAR_CANE);
         altTabAccept(output, SUGAR);
-        // TODO: output.accept(MOLASSES);
+        output.accept(MOLASSES_BOTTLE);
+        altTabAccept(output, HONEY_BLOCK);
         altTabAccept(output, HONEY_BOTTLE);
         if (ModUtil.AUT.isLoaded()) output.accept(ModUtil.AUT.getItem("maple_syrup"));
     }

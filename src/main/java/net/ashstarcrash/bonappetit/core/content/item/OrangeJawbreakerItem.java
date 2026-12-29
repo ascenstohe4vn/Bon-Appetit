@@ -30,7 +30,7 @@ public class OrangeJawbreakerItem extends Item {
                 duration = 50; amplifier = 3;
             }
         }
-        entity.addEffect(new MobEffectInstance(BAEffects.CONCENTRATION, duration, amplifier));
+        entity.addEffect(new MobEffectInstance(BAEffects.ZEST, duration, amplifier));
 
         if (layers == 1) {
             return super.finishUsingItem(stack, level, entity);
