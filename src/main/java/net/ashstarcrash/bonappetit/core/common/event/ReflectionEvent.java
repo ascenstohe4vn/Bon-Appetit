@@ -1,5 +1,6 @@
 package net.ashstarcrash.bonappetit.core.common.event;
 
+import net.ashstarcrash.bonappetit.BAConfig;
 import net.ashstarcrash.bonappetit.BonAppetit;
 import net.ashstarcrash.bonappetit.core.registry.BATriggers;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,8 +36,8 @@ public class ReflectionEvent {
             }
 
             if (reflectionInstance != null && victim.level() instanceof ServerLevel server) {
-                float chance = Math.min(0.4f + 0.35f * reflectionInstance.getAmplifier(), 1.0f);
-                if (server.random.nextFloat() >= chance) return;
+                double chance = Math.min(BAConfig.REFLECTION_INITIAL_CHANCE.get() + (BAConfig.REFLECTION_ADDITIVE_CHANCE.get() * reflectionInstance.getAmplifier()), 1.0D);
+                if (server.random.nextDouble() >= chance) return;
 
                 boolean hasDischarge = false;
                 for (var effectInstance : victim.getActiveEffects()) {

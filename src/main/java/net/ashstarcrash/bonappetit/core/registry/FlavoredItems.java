@@ -95,6 +95,9 @@ public class FlavoredItems {
         APPLE("apple", FlavorIngredient.of(TagOrItem.tag(FOODS_APPLE), TagOrItem.item(() -> APPLE_SLICE)),
                 () -> ABSORPTION,
                 pie(), cake(), gummy(4, 100)),
+        GREEN_APPLE("green_apple", FlavorIngredient.of(TagOrItem.item(() -> BAItems.GREEN_APPLE)),
+                () -> ABSORPTION,
+                popsicle()),
 
         BANANA("banana", FlavorIngredient.of(TagOrItem.tag(FOODS_BANANA)),
                 () -> AGILITY,

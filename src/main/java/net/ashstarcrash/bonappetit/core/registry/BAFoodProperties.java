@@ -114,20 +114,27 @@ public class BAFoodProperties {
             .effect(() -> new MobEffectInstance(PROLIFERATE, 450, 0), 1f)
             .effect(() -> new MobEffectInstance(SEEDED, 200, 1), 1f)
             .effect(() -> new MobEffectInstance(DISSONANCE, 300, 0), 1f).build();
+    public static final FoodProperties JULEKAKE = new FoodProperties.Builder()
+            .nutrition(6).saturationModifier(0.7F)
+            .effect(() -> new RandomMobEffectInstance(
+                    new RandomMobEffectInstance.EffectEntry(REFLECTION, 100, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(RESONANCE, 100, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(DISSONANCE, 100, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(ZEST, 100, 0, 1.0F)), 1.0F).build();
     public static final FoodProperties PANETTONE = new FoodProperties.Builder()
             .nutrition(7).saturationModifier(0.8F)
             .effect(() -> new RandomMobEffectInstance(
                     new RandomMobEffectInstance.EffectEntry(REFLECTION, 200, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(ZEST, 200, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(RESONANCE, 200, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(DISSONANCE, 200, 0, 1.0F)), 1.0F).build();
+                    new RandomMobEffectInstance.EffectEntry(DISSONANCE, 200, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(ZEST, 200, 0, 1.0F)), 1.0F).build();
     public static final FoodProperties STOLLEN = new FoodProperties.Builder()
-            .nutrition(9).saturationModifier(0.9F)
+            .nutrition(8).saturationModifier(0.9F)
             .effect(() -> new RandomMobEffectInstance(
                     new RandomMobEffectInstance.EffectEntry(REFLECTION, 300, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(ZEST, 300, 0, 1.0F),
                     new RandomMobEffectInstance.EffectEntry(RESONANCE, 300, 0, 1.0F),
-                    new RandomMobEffectInstance.EffectEntry(DISSONANCE, 300, 0, 1.0F)), 1.0F).build();
+                    new RandomMobEffectInstance.EffectEntry(DISSONANCE, 300, 0, 1.0F),
+                    new RandomMobEffectInstance.EffectEntry(ZEST, 300, 0, 1.0F)), 1.0F).build();
 
     // sweets
     public static final FoodProperties BLOSSOM_DANGO = (new FoodProperties.Builder())

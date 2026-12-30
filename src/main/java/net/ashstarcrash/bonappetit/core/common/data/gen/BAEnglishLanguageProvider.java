@@ -50,8 +50,8 @@ public class BAEnglishLanguageProvider extends LanguageProvider {
                 "Makes all attacks hit twice, with the second hit doing less damage; higher levels increase the second hit's damage.");
         add("effect." + BA + ".reflection.description",
                 "Has a chance to reflect any projectiles that make contact with the user; higher levels increase the chance.");
-        add("effect." + BA + ".concentration.description",
-                "Removes gravity from any projectile shot and amplifies the damage; higher levels increase the projectile velocity and damage.");
+        add("effect." + BA + ".zest.description",
+                "Temporary description!");
         add("effect." + BA + ".agility.description",
                 "Temporary description!");
         add("effect." + BA + ".resonance.description",
@@ -59,7 +59,7 @@ public class BAEnglishLanguageProvider extends LanguageProvider {
         add("effect." + BA + ".dissonance.description",
                 "Spawns a potion cloud with all your negative effects; higher levels increase the cloud duration and size.");
         add("effect." + BA + ".vitality.description",
-                "Temporary description!");
+                "Grants the user additional max health, but damages them for double that upon the effect's expiration; higher levels increase the max health given.");
         add("effect." + BA + ".flak.description",
                 "Has a chance to shoot out shard shrapnel upon taking damage; higher levels increase the chance of it activating, the damage of the shards, and the amount of shards shot out.");
         add("effect." + BA + ".proliferate.description",
@@ -103,15 +103,19 @@ public class BAEnglishLanguageProvider extends LanguageProvider {
         add(BA + ".configuration.section.bonappetit.common.toml", "Bon Appétit Config");
         add(BA + ".configuration.section.bonappetit.common.toml.title", "Bon Appétit Config");
 
+        add(BA + ".configuration.client", "Client");
         add(BA + ".configuration.hunger", "Hunger");
         add(BA + ".configuration.gameplay", "Gameplay");
         add(BA + ".configuration.cherry", "Cherry");
         add(BA + ".configuration.dragon_fruit", "Dragon Fruit");
+        add(BA + ".configuration.grapefruit", "Grapefruit");
+        add(BA + ".configuration.orange", "Orange");
         add(BA + ".configuration.pomegranate", "Pomegranate");
         add(BA + ".configuration.onion", "Onion");
         add(BA + ".configuration.tweaks", "Tweaks");
         add(BA + ".configuration.cakes", "Cakes");
         add(BA + ".configuration.tooltips", "Tooltips");
+        add(BA + ".configuration.miscellaneous", "Miscellaneous");
         add(BA + ".configuration.food_statistics_tooltips", "Food Statistics Tooltips");
         add(BA + ".configuration.effect_tooltips", "Effect Tooltips");
 

@@ -2,6 +2,7 @@ package net.ashstarcrash.bonappetit.core.common.event;
 
 import net.ashstarcrash.bonappetit.BAConfig;
 import net.ashstarcrash.bonappetit.BonAppetit;
+import net.ashstarcrash.bonappetit.core.content.entity.OrangePeelEntity;
 import net.ashstarcrash.bonappetit.core.registry.BADamageTypes;
 import net.ashstarcrash.bonappetit.core.registry.BAEffects;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,16 +32,16 @@ public class TwinStrikeEvent {
         if (event.getEntity().level().isClientSide) return;
         if (event.getSource().getEntity() instanceof LivingEntity attacker) {
             MobEffectInstance cherryEffect = attacker.getEffect(BAEffects.TWIN_STRIKE);
-            LivingEntity victim = event.getEntity();
-            UUID attackerUUID = attacker.getUUID();
-            float damage = event.getAmount();
 
-            if (cherryEffect != null && !event.getSource().is(BADamageTypes.TWIN_HIT)) {
+            if (cherryEffect != null && !event.getSource().is(BADamageTypes.TWIN_HIT) && !(event.getSource().getDirectEntity() instanceof OrangePeelEntity)) {
+                UUID attackerUUID = attacker.getUUID();
                 int cherryAmplifier = cherryEffect.getAmplifier();
                 float charge = (attacker instanceof Player p) ? p.getAttackStrengthScale(0.5f) : 1.0f;
                 int cooldown = TWIN_STRIKE_COOLDOWN.getOrDefault(attackerUUID, 0);
 
                 if (charge >= 0.9f && cooldown <= 0) {
+                    LivingEntity victim = event.getEntity();
+                    float damage = event.getAmount();
                     ECHO_QUEUE.add(new CherryEcho(attacker, victim, (float)((damage * BAConfig.TWIN_STRIKE_INITIAL_DAMAGE_MULTIPLIER.get()) + (cherryAmplifier * BAConfig.TWIN_STRIKE_ADDITIVE_DAMAGE_MULTIPLIER.get())), 5));
                     TWIN_STRIKE_COOLDOWN.put(attackerUUID, 5);
 

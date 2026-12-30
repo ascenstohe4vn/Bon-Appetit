@@ -259,5 +259,6 @@ public class BAItems {
     public static final DeferredItem<Item> CHERRY_LIME_REFRESHER = ITEMS.register("cherry_lime_refresher", () -> new BAMugDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.CHERRY_LIME_REFRESHER)));
 
     // other
+    public static final DeferredItem<Item> ORANGE_PEEL = ITEMS.register("orange_peel", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> DRAGON_SHARD = ITEMS.register("dragon_shard", () -> new Item(new Item.Properties()));
 }

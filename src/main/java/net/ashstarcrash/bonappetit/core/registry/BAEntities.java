@@ -1,6 +1,7 @@
 package net.ashstarcrash.bonappetit.core.registry;
 
 import net.ashstarcrash.bonappetit.core.content.entity.DragonShardEntity;
+import net.ashstarcrash.bonappetit.core.content.entity.OrangePeelEntity;
 import net.ashstarcrash.bonappetit.core.content.entity.PomegranateSeedEntity;
 import net.ashstarcrash.bonappetit.core.content.entity.ThrownPitchfork;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,13 @@ public class BAEntities {
                     .clientTrackingRange(4)
                     .updateInterval(20)
                     .build("pitchfork"));
+    public static final DeferredHolder<EntityType<?>, EntityType<OrangePeelEntity>> ORANGE_PEEL =
+            ENTITIES.register("orange_peel", () -> EntityType.Builder.<OrangePeelEntity>of(OrangePeelEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .noSave()
+                    .build("orange_peel"));
     public static final DeferredHolder<EntityType<?>, EntityType<DragonShardEntity>> DRAGON_SHARD =
             ENTITIES.register("dragon_shard", () -> EntityType.Builder.<DragonShardEntity>of(DragonShardEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)

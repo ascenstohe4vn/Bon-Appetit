@@ -5,6 +5,7 @@ import net.ashstarcrash.bonappetit.core.registry.BAEffects;
 import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.content.entity.DragonShardEntity;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -44,7 +45,7 @@ public class FlakEvent {
 
             shard.setPos(
                     entity.getX() + (xDir * 0.3),
-                    entity.getEyeY() - 0.7  ,
+                    entity.getEyeY() - 0.7,
                     entity.getZ() + (zDir * 0.3)
             );
             shard.shoot(xDir, yDir, zDir, 1.6f, 5.0f);
@@ -53,7 +54,7 @@ public class FlakEvent {
             level.addFreshEntity(shard);
         }
 
-        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+        if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.DRAGON_BREATH,
                     entity.getX(), entity.getY() + 1.0, entity.getZ(),
                     20, 0.4, 0.2, 0.4, 0.05);
