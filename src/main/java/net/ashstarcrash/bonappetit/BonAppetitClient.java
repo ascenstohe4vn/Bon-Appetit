@@ -34,6 +34,7 @@ public class BonAppetitClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(BABlockEntities.DRYING_RACK.get(), DryingRackRenderer::new);
         event.registerEntityRenderer(BAEntities.PITCHFORK.get(), ThrownPitchforkRenderer::new);
+        event.registerEntityRenderer(BAEntities.ORANGE_PEEL.get(), OrangePeelRenderer::new);
         event.registerEntityRenderer(BAEntities.DRAGON_SHARD.get(), DragonShardRenderer::new);
         event.registerEntityRenderer(BAEntities.POMEGRANATE_SEED.get(), PomegranateSeedRenderer::new);
     }
@@ -41,6 +42,7 @@ public class BonAppetitClient {
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(BAModelLayers.PITCHFORK, PitchforkModel::createLayer);
+        event.registerLayerDefinition(BAModelLayers.ORANGE_PEEL, OrangePeelModel::createBodyLayer);
         event.registerLayerDefinition(BAModelLayers.DRAGON_SHARD, DragonShardModel::createBodyLayer);
         event.registerLayerDefinition(BAModelLayers.POMEGRANATE_SEED, PomegranateSeedModel::createBodyLayer);
     }

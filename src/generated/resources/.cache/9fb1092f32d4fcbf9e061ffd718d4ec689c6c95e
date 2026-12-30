@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:35:13.470794219	Recipes
+// 1.21.1	2026-12-29T20:14:24.45078946	Recipes
 48e1e5b98507f7062bb0b6fdce6a50c70445a462 data/bonappetit/advancement/recipes/cooking/beetroot_soup_from_cooking.json
 2273cdba46498bd8fcfa4c973349762f7b2158a4 data/bonappetit/advancement/recipes/cooking/candied_lime_slices_from_cooking.json
 f5e7b3e6243eab87954570c5163847b47a83c67b data/bonappetit/advancement/recipes/cooking/caramel_from_cooking.json
@@ -82,6 +82,7 @@ fdfb5bfa41a69922c4ea097a2e1b7ea6d60d2ddb data/bonappetit/advancement/recipes/foo
 028bd962c6ae4874ea58c18023de5651383b6474 data/bonappetit/advancement/recipes/food/grapefruit_pie_from_slices.json
 6b03d5f4da31133269fecb0e4f8631259e6340c8 data/bonappetit/advancement/recipes/food/grapefruit_pie_slice.json
 977f2c72a8331877f524e03190b55230cb62fa3b data/bonappetit/advancement/recipes/food/grapefruit_popsicle.json
+129655ebef71681bf8f4aabc8fc2d13da04f410b data/bonappetit/advancement/recipes/food/green_apple_popsicle.json
 4b36fdb4e5a7edcbcc994e15abd661328cc58802 data/bonappetit/advancement/recipes/food/grove_dango.json
 d1659b3b46f56f0b237853547ecb1fa5101f7140 data/bonappetit/advancement/recipes/food/jeweled_rice_bowl.json
 c45c87ece9254b423313ac6b5641393736443f21 data/bonappetit/advancement/recipes/food/jockey_sandwich.json
@@ -272,6 +273,7 @@ ce42e666c79cdd2bf317ae3a0c1aa3e8771cd90a data/bonappetit/recipe/dragon_fruit_sli
 bcbe65f02164b68ba166eeb25a21740f356f7d0f data/bonappetit/recipe/grapefruit_pie_from_slices.json
 bd0b99916c70bd5a18c904b804e0b6b09806c6af data/bonappetit/recipe/grapefruit_pie_slice.json
 a492d8b9ccd33f9f5c273fc44ae48269d9e53ff7 data/bonappetit/recipe/grapefruit_popsicle.json
+34f97c91aa6dae90071a77db1ad68243f64b3c35 data/bonappetit/recipe/green_apple_popsicle.json
 65945caae43210c5c1e4613bc7455bc20f6e1b97 data/bonappetit/recipe/grove_dango.json
 076e54118996e7a11745c04dffcd340092f3015e data/bonappetit/recipe/jeweled_rice_bowl.json
 a75e59a613f97aabefdd158bd0e1e9603de9378e data/bonappetit/recipe/jockey_sandwich.json
@@ -314,7 +316,7 @@ ca9d0eb07ba9a6160c9761ccc197a0af096d868a data/bonappetit/recipe/orange_cake.json
 82c7992592b4cb884599cc639306408ed354edbd data/bonappetit/recipe/orange_cake_from_slices.json
 6cadc2e8aecf17121b569d1121c4d7fdd4580eba data/bonappetit/recipe/orange_cake_slice.json
 abe44e8fd417d9b4df6c5cf4cd71fd2b148248cc data/bonappetit/recipe/orange_gummy.json
-569a0a1225bfba5831c8fb51d0cf379b24877099 data/bonappetit/recipe/orange_jawbreaker_coating.json
+8fe197268f5832a15d3f4b7908d1970368ed4a09 data/bonappetit/recipe/orange_jawbreaker_coating.json
 7c41c46f9aebfba0fd858e9fdf84cac30e9bed34 data/bonappetit/recipe/orange_pie.json
 3aca0bd8f82fe4906e376b441634eb5c4c0a2f72 data/bonappetit/recipe/orange_pie_from_slices.json
 e10714478abf02b809c6e94f13300a6dd0c7988a data/bonappetit/recipe/orange_pie_slice.json

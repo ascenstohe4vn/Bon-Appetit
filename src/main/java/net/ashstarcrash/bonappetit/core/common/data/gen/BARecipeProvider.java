@@ -252,7 +252,7 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .build(recipeOutput, "bonappetit:jeweled_rice_bowl_from_cooking");
 
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BAItems.ORANGE_JAWBREAKER.get()).requires(ORANGE_JAWBREAKER.get()).requires(ORANGE)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BAItems.ORANGE_JAWBREAKER.get()).requires(ORANGE_JAWBREAKER.get()).requires(BATags.Items.FOODS_ORANGE)
                 .unlockedBy("has_jawbreaker", has(BAItems.ORANGE_JAWBREAKER.get())).save(recipeOutput, ModUtil.BA.asResource("orange_jawbreaker_coating"));
 
         SpecialRecipeBuilder.special(TisaneRecipe::new).save(recipeOutput, ModUtil.BA.asResource("tisane"));

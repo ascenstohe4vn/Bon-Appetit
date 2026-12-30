@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:39:27.304592183	Tags for minecraft:item mod id bonappetit
+// 1.21.1	2026-12-29T20:14:24.454252684	Tags for minecraft:item mod id bonappetit
 3191392dc02101146543ed3cbc6a5d72d0f6bf97 data/c/tags/item/crops/coffee.json
 d9fba8d9c2080d648c89a569f770f363daab1c13 data/c/tags/item/drinks.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/c/tags/item/drinks/honey.json
@@ -6,13 +6,13 @@ d9fba8d9c2080d648c89a569f770f363daab1c13 data/c/tags/item/drinks.json
 28f2fb9f0b8b881416b72010b791879d6c326e21 data/c/tags/item/drinks/milk.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/c/tags/item/drinks/water.json
 eb07169cc5e5da75391210dd101b5c9e55930628 data/c/tags/item/drinks/watery.json
-40f6ae22f12f8a5900a73685409c58f3c49dbb45 data/c/tags/item/foods.json
+712795632ec949d21ccc6808a7e26f1571661fe0 data/c/tags/item/foods.json
 d619cd710e3908ecd9075a092986963e02d1c048 data/c/tags/item/foods/apple.json
 76c2e23b5a049680d4dafd614cabdcd56d30f0fb data/c/tags/item/foods/banana.json
 b00aa150f236edae5f8a56cd50fe128febdaf555 data/c/tags/item/foods/berry.json
 1d44833608b10b814b0a3b85a30b11cb7c10bffb data/c/tags/item/foods/blood_orange.json
 4952f57b828eeebe4ea328ac82964bf7447f5492 data/c/tags/item/foods/bread.json
-a57e114ef40aeda8cb32ca838981495dea6347ab data/c/tags/item/foods/candy.json
+5e30e14318bab0eb31f8861ee8e2a39146258df4 data/c/tags/item/foods/candy.json
 a16bbb328475066556f410d9e3790cbf398ee356 data/c/tags/item/foods/cherry.json
 7e0d7eeebb200f16c00286917b551f69e2377f83 data/c/tags/item/foods/citrus.json
 31bdec48aab69e4f87ed24849310f6358fefe211 data/c/tags/item/foods/coconut.json

@@ -6,7 +6,7 @@
       "item": "bonappetit:orange_jawbreaker"
     },
     {
-      "item": "bonappetit:orange"
+      "tag": "c:foods/orange"
     }
   ],
   "result": {

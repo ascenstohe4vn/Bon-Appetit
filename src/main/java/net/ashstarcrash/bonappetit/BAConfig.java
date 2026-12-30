@@ -36,7 +36,24 @@ public class BAConfig {
         public static final ModConfigSpec.BooleanValue FLAK_MOB_SPAWNING;
         public static final ModConfigSpec.ConfigValue<List<? extends String>> SPAWNABLE_FLAK_MOBS;
 
-        public static final ModConfigSpec.BooleanValue SEEDED_HEALTH_OVERLAY;
+        public static final ModConfigSpec.DoubleValue REFLECTION_INITIAL_CHANCE;
+        public static final ModConfigSpec.DoubleValue REFLECTION_ADDITIVE_CHANCE;
+        public static final ModConfigSpec.DoubleValue REFLECTION_PROJECTILE_VELOCITY;
+        public static final ModConfigSpec.BooleanValue REFLECTION_MOB_SPAWNING;
+        public static final ModConfigSpec.ConfigValue<List<? extends String>> SPAWNABLE_REFLECTION_MOBS;
+
+        public static final ModConfigSpec.DoubleValue ZEST_INITIAL_VELOCITY;
+        public static final ModConfigSpec.DoubleValue ZEST_ADDITIVE_VELOCITY;
+        public static final ModConfigSpec.DoubleValue ZEST_INITIAL_DAMAGE;
+        public static final ModConfigSpec.DoubleValue ZEST_INITIAL_DAMAGE_SCALING;
+        public static final ModConfigSpec.DoubleValue ZEST_ADDITIVE_DAMAGE_SCALING;
+        public static final ModConfigSpec.DoubleValue ZEST_MAX_DAMAGE;
+        public static final ModConfigSpec.BooleanValue ZEST_IGNORES_IFRAMES;
+        public static final ModConfigSpec.DoubleValue ZEST_DESPAWN_RANGE;
+        public static final ModConfigSpec.BooleanValue ZEST_MOB_SPAWNING;
+        public static final ModConfigSpec.ConfigValue<List<? extends String>> SPAWNABLE_ZEST_MOBS;
+
+    public static final ModConfigSpec.BooleanValue SEEDED_HEALTH_OVERLAY;
         public static final ModConfigSpec.IntValue MAXIMUM_SEEDED_STACKS;
         public static final ModConfigSpec.BooleanValue PROLIFERATE_MOB_SPAWNING;
         public static final ModConfigSpec.ConfigValue<List<? extends String>> SPAWNABLE_PROLIFERATE_MOBS;
@@ -57,6 +74,9 @@ public class BAConfig {
         public static final ModConfigSpec.EnumValue<FoodStatisticsTooltipDisplay> FOOD_STATISTICS_TOOLTIP_DISPLAY;
         public static final ModConfigSpec.EnumValue<EffectTooltipDisplay> EFFECT_TOOLTIP_DISPLAY;
         public static final ModConfigSpec.EnumValue<ChanceDisplayMode> EFFECT_CHANCE_DISPLAY;
+
+    // --- MISC CONFIG ---
+    public static final ModConfigSpec.BooleanValue ENABLE_DEV_LOGGING;
 
     static {
         // --- Client ---
@@ -123,7 +143,7 @@ public class BAConfig {
                     .comment("Allows mobs to spawn with the Twin Strike effect on hard difficulty")
                     .define("twin_strike_mob_spawning", true);
             SPAWNABLE_TWIN_STRIKE_MOBS = BUILDER
-                    .comment("List of entities that can spawn with the Twin Strike effect on hard difficulty if 'Allow Twin Strike Mob Spawning' is true")
+                    .comment("List of entities that can spawn with the Twin Strike effect on hard difficulty if 'Twin Strike Mob Spawning' is true")
                     .defineListAllowEmpty("spawnable_twin_strike_mobs", List.of("minecraft:spider"), () -> "", BAConfig::validateEntityName);
 
             BUILDER.pop(); // cherry end
@@ -134,10 +154,65 @@ public class BAConfig {
                     .comment("Allows mobs to spawn with the Flak effect on hard difficulty")
                     .define("flak_mob_spawning", true);
             SPAWNABLE_FLAK_MOBS = BUILDER
-                    .comment("List of entities that can spawn with the Flak effect on hard difficulty if 'Allow Flak Mob Spawning' is true")
+                    .comment("List of entities that can spawn with the Flak effect on hard difficulty if 'Flak Mob Spawning' is true")
                     .defineListAllowEmpty("spawnable_flak_mobs", List.of("minecraft:enderman"), () -> "", BAConfig::validateEntityName);
     
             BUILDER.pop(); // dragon_fruit end
+            /* ------------------------------------------------------------------------------------------------ */
+            BUILDER.comment("Grapefruit and Reflection effect configurations").push("grapefruit");
+
+            REFLECTION_INITIAL_CHANCE = BUILDER
+                    .comment("The initial chance for Reflection to trigger")
+                    .defineInRange("reflection_initial_chance", 0.4, 0.0, 1.0);
+            REFLECTION_ADDITIVE_CHANCE = BUILDER
+                    .comment("The additional chance for Reflection to trigger per effect level. A value of 0 disables amplifier scaling")
+                    .defineInRange("reflection_additive_chance", 0.35, 0.0, 1.0);
+            REFLECTION_PROJECTILE_VELOCITY = BUILDER
+                    .comment("The multiplier applied to the velocity of reflected projectiles")
+                    .defineInRange("reflection_projectile_velocity", 1.3, 0.0, Double.MAX_VALUE);
+            REFLECTION_MOB_SPAWNING = BUILDER
+                    .comment("Allows mobs to spawn with the Reflection effect on hard difficulty")
+                    .define("reflection_mob_spawning", true);
+            SPAWNABLE_REFLECTION_MOBS = BUILDER
+                    .comment("List of entities that can spawn with the Reflection effect on hard difficulty if 'Reflection Mob Spawning' is true")
+                    .defineListAllowEmpty("spawnable_reflection_mobs", List.of("minecraft:hoglin"), () -> "", BAConfig::validateEntityName);
+
+            BUILDER.pop(); // grapefruit end
+            /* ------------------------------------------------------------------------------------------------ */
+            BUILDER.comment("Orange and Zest effect configurations").push("orange");
+
+            ZEST_INITIAL_VELOCITY = BUILDER
+                    .comment("The initial velocity of Zest's projectile")
+                    .defineInRange("zest_initial_velocity", 1.25, 0.0, Double.MAX_VALUE);
+            ZEST_ADDITIVE_VELOCITY = BUILDER
+                    .comment("The additional value added to Zest's projectile velocity per effect level. A value of 0 disables amplifier scaling")
+                    .defineInRange("zest_additive_velocity", 0.1, 0.0, Double.MAX_VALUE);
+            ZEST_INITIAL_DAMAGE = BUILDER
+                    .comment("The initial damage of Zest's projectile, before displacement modifiers are applied. Recommended to keep it below 1")
+                    .defineInRange("zest_initial_damage", 0.1, 0.0, Double.MAX_VALUE);
+            ZEST_INITIAL_DAMAGE_SCALING = BUILDER
+                    .comment("The base exponent applied to Zest's projectile displacement for damage scaling. A value of 0 turns it into flat damage, and a value of 1 turns it into linear scaling")
+                    .defineInRange("zest_initial_damage_scaling", 1.15, 0.0, Double.MAX_VALUE);
+            ZEST_ADDITIVE_DAMAGE_SCALING = BUILDER
+                    .comment("The additional value added to Zest's projectile displacement exponent per effect level. A value of 0 disables amplifier scaling")
+                    .defineInRange("zest_additive_damage_scaling", 0.05, 0.0, Double.MAX_VALUE);
+            ZEST_MAX_DAMAGE = BUILDER
+                    .comment("The maximum damage Zest's projectile can deal after displacement scaling")
+                    .defineInRange("zest_max_damage", 50.0, 0.0, Double.MAX_VALUE);
+            ZEST_IGNORES_IFRAMES = BUILDER
+                    .comment("Allows Zest's projectile to ignore i-frames, allowing it to always hit its target. Recommended to keep it enabled")
+                    .define("zest_ignores_invulnerability_frames", true);
+            ZEST_DESPAWN_RANGE = BUILDER
+                    .comment("The maximum displacement Zest's projectile can reach before it gets removed from the world. Recommended to keep at the default value to prevent potential performance issues from leftover projectiles")
+                    .defineInRange("zest_despawn_range", 72.0, 0.0, Double.MAX_VALUE);
+            ZEST_MOB_SPAWNING = BUILDER
+                    .comment("Allows mobs to spawn with the Zest effect on hard difficulty")
+                    .define("zest_mob_spawning", false);
+            SPAWNABLE_ZEST_MOBS = BUILDER
+                    .comment("List of entities that can spawn with the Zest effect on hard difficulty if 'Zest Mob Spawning' is true")
+                    .defineListAllowEmpty("spawnable_zest_mobs", List.of("minecraft:skeleton"), () -> "", BAConfig::validateEntityName);
+
+            BUILDER.pop(); // orange end
             /* ------------------------------------------------------------------------------------------------ */
             BUILDER.comment("Pomegranate, Proliferate effect and Seeded effect configurations").push("pomegranate");
 
@@ -145,7 +220,7 @@ public class BAConfig {
                     .comment("Allows mobs to spawn with the Proliferate effect on hard difficulty")
                     .define("proliferate_mob_spawning", true);
             SPAWNABLE_PROLIFERATE_MOBS = BUILDER
-                    .comment("List of entities that can spawn with the Proliferate effect on hard difficulty")
+                    .comment("List of entities that can spawn with the Proliferate effect on hard difficulty if 'Proliferate Mob Spawning' is true")
                     .defineListAllowEmpty("spawnable_proliferate_mobs", List.of("minecraft:piglin", "minecraft:zombified_piglin"), () -> "", BAConfig::validateEntityName);
             SEEDED_HEALTH_OVERLAY = BUILDER
                     .comment("Enables or disables the health overlay displayed when you have any Seeded level")
@@ -211,8 +286,8 @@ public class BAConfig {
                             "NONE: Show nothing."
                     ).defineEnum("food_statistics_tooltip_display", FoodStatisticsTooltipDisplay.FULL);
             SHOW_SATURATION_OVERLAY = BUILDER
-                    .comment("DEV: If true, overlays a saturation icon on hunger drumsticks in tooltips. Requires a saturation_overlay texture to be present; disable if none is provided by your resource pack.")
-                    .define("show_saturation_overlay", false);
+                    .comment("If true, overlays a saturation icon on hunger drumsticks in tooltips. Disable if you have the hunger bar enabled and want to hide saturation info.")
+                    .define("show_saturation_overlay", true);
 
             BUILDER.pop(); // food_statistics end
             /* ------------------------------------------------------------------------------------------------ */
@@ -225,8 +300,9 @@ public class BAConfig {
                             "FULL: Always show them.",
                             "DISCOVERY: Only show them for foods you've eaten in a specific world.",
                             "NONE: Show nothing."
-                    ).defineEnum("effect_tooltip_display", EffectTooltipDisplay.FULL);
+                    ).defineEnum("effect_tooltip_display", EffectTooltipDisplay.DISCOVERY);
             NEGATIVE_EFFECT_TOOLTIPS = BUILDER
+                    .comment("If true, harmful food effects are shown on food tooltips when effect tooltips are visible")
                     .define("negative_effect_tooltips", false);
             EFFECT_CHANCE_DISPLAY = BUILDER
                     .comment(
@@ -241,6 +317,15 @@ public class BAConfig {
             BUILDER.pop(); // effects end
 
         BUILDER.pop(); // tooltip end
+
+        // --- Misc ---
+        BUILDER.comment("Miscellaneous settings").push("miscellaneous");
+
+        ENABLE_DEV_LOGGING = BUILDER
+                .comment("If true, enables additional logging for the mod's features. Recommended to only use if debugging or filing an issue report; this can spam logs at times!")
+                .define("enable_dev_logging", false);
+
+        BUILDER.pop(); // misc end
     }
 
     public enum FoodStatisticsTooltipDisplay {
