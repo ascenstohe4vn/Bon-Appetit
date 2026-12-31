@@ -16,8 +16,8 @@ public class CornItem extends Item {
     }
 
     @Override
-    public @NotNull ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity entityLiving) {
-        if (!world.isClientSide() && entityLiving instanceof Player player) {
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, Level world, @NotNull LivingEntity entity) {
+        if (!world.isClientSide() && entity instanceof Player player) {
             if (stack.getItem() == this) {
                 if (!player.hasInfiniteMaterials()) {
                     if (world.getRandom().nextFloat() < KERNEL_CHANCE) {
@@ -28,7 +28,7 @@ public class CornItem extends Item {
                     }
                 }
             }
-            return super.finishUsingItem(stack, world, entityLiving);
+            return super.finishUsingItem(stack, world, entity);
         }
         return stack;
     }

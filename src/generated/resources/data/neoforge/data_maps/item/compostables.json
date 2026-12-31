@@ -27,11 +27,11 @@
     "bonappetit:banana_cake_slice": {
       "chance": 0.2
     },
-    "bonappetit:black_raspberries": {
-      "chance": 0.3
-    },
     "bonappetit:black_tea_leaves": {
       "chance": 0.5
+    },
+    "bonappetit:blackberries": {
+      "chance": 0.3
     },
     "bonappetit:blood_orange_cake": {
       "chance": 1.0

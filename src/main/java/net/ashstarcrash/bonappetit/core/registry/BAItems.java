@@ -85,17 +85,18 @@ public class BAItems {
     public static final DeferredItem<Item> POMEGRANATE_SLICE = ITEMS.register("pomegranate_slice", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_FRUIT_SLICE)));
 
     // berries
+    public static final DeferredItem<BerryBlockItem> BLACKBERRIES = ITEMS.register("blackberries", () -> new BerryBlockItem(BABlocks.BLACKBERRY_BUSH.get(), new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
+
+    public static final DeferredItem<Item> BLUEBERRIES = ITEMS.register("blueberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
+
     public static final DeferredItem<Item> CRANBERRIES = ITEMS.register("cranberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
+
+    public static final DeferredItem<Item> RASPBERRIES = ITEMS.register("raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
 
     public static final DeferredItem<Item> STRAWBERRIES = ITEMS.register("strawberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
     public static final DeferredItem<Item> GOLDEN_STRAWBERRIES = ITEMS.register("golden_strawberries", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.075f).build())));
     public static final DeferredItem<Item> WINGED_STRAWBERRY = ITEMS.register("winged_strawberry", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5f).alwaysEdible().build())));
     public static final DeferredItem<Item> WINGED_GOLDEN_STRAWBERRY = ITEMS.register("winged_golden_strawberry", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(20).saturationModifier(1.0f).alwaysEdible().build())));
-
-    public static final DeferredItem<Item> BLUEBERRIES = ITEMS.register("blueberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
-
-    public static final DeferredItem<Item> RASPBERRIES = ITEMS.register("raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
-    public static final DeferredItem<Item> BLACK_RASPBERRIES = ITEMS.register("black_raspberries", () -> new Item(new Item.Properties().food(BAFoodProperties.GENERIC_BERRY)));
 
     // veggies
     public static final DeferredItem<Item> ONION = ITEMS.register("onion", () -> new Item(new Item.Properties().food(BAFoodProperties.ONION)));
@@ -257,6 +258,7 @@ public class BAItems {
     public static final DeferredItem<Item> LIME_GREEN_TEA = ITEMS.register("lime_green_tea", () -> new BAMugDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.LIME_GREEN_TEA)));
     public static final DeferredItem<Item> PINK_LADY = ITEMS.register("pink_lady", () -> new BACocktailDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.PINK_LADY)));
     public static final DeferredItem<Item> CHERRY_LIME_REFRESHER = ITEMS.register("cherry_lime_refresher", () -> new BAMugDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.CHERRY_LIME_REFRESHER)));
+    public static final DeferredItem<Item> CURRANT_SQUASH = ITEMS.register("currant_squash", () -> new BAMugDrinkItem(new Item.Properties().stacksTo(16).food(BAFoodProperties.Compat.CURRANT_SQUASH)));
 
     // other
     public static final DeferredItem<Item> ORANGE_PEEL = ITEMS.register("orange_peel", () -> new Item(new Item.Properties()));

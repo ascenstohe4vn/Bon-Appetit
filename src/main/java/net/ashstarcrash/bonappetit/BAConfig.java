@@ -61,6 +61,7 @@ public class BAConfig {
         public static final ModConfigSpec.IntValue ONION_TEAR_RADIUS;
 
     // --- TWEAKS CONFIG ---
+    public static final ModConfigSpec.BooleanValue ADDITIONAL_WANDERING_TRADER_TRADES;
     public static final ModConfigSpec.BooleanValue SMART_CONTAINER_RETURN;
     public static final ModConfigSpec.DoubleValue EATING_MOVEMENT_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue DRINKING_MOVEMENT_MULTIPLIER;
@@ -244,6 +245,9 @@ public class BAConfig {
         // --- Tweaks ---
         BUILDER.comment("Miscellaneous tweaks (Quality of Life)").push("tweaks");
 
+        ADDITIONAL_WANDERING_TRADER_TRADES = BUILDER
+                .comment("If true, wandering traders will sell more food ingredients, such as berries, to provide alternate ways of obtainment")
+                .define("additional_wandering_trader_trades", true);
         SMART_CONTAINER_RETURN = BUILDER
                 .comment("If true, when the last food/drink item in a stack returns a container (bowl, bottle, mug, etc.) after use, " +
                         "it tries to stack with existing containers in the inventory instead of replacing the item in your hand. " +

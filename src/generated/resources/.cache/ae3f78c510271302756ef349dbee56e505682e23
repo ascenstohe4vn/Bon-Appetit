@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-29T20:14:24.454252684	Tags for minecraft:item mod id bonappetit
+// 1.21.1	2026-12-30T22:56:29.799157932	Tags for minecraft:item mod id bonappetit
 3191392dc02101146543ed3cbc6a5d72d0f6bf97 data/c/tags/item/crops/coffee.json
 d9fba8d9c2080d648c89a569f770f363daab1c13 data/c/tags/item/drinks.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/c/tags/item/drinks/honey.json
@@ -6,10 +6,10 @@ d9fba8d9c2080d648c89a569f770f363daab1c13 data/c/tags/item/drinks.json
 28f2fb9f0b8b881416b72010b791879d6c326e21 data/c/tags/item/drinks/milk.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/c/tags/item/drinks/water.json
 eb07169cc5e5da75391210dd101b5c9e55930628 data/c/tags/item/drinks/watery.json
-712795632ec949d21ccc6808a7e26f1571661fe0 data/c/tags/item/foods.json
+988aa6a1a923c17267204f14bcfdf8de31ab4148 data/c/tags/item/foods.json
 d619cd710e3908ecd9075a092986963e02d1c048 data/c/tags/item/foods/apple.json
 76c2e23b5a049680d4dafd614cabdcd56d30f0fb data/c/tags/item/foods/banana.json
-b00aa150f236edae5f8a56cd50fe128febdaf555 data/c/tags/item/foods/berry.json
+70bb6d3968f4e1f60ae1b3238f236931557850d2 data/c/tags/item/foods/berry.json
 1d44833608b10b814b0a3b85a30b11cb7c10bffb data/c/tags/item/foods/blood_orange.json
 4952f57b828eeebe4ea328ac82964bf7447f5492 data/c/tags/item/foods/bread.json
 5e30e14318bab0eb31f8861ee8e2a39146258df4 data/c/tags/item/foods/candy.json
@@ -24,7 +24,7 @@ a16bbb328475066556f410d9e3790cbf398ee356 data/c/tags/item/foods/cherry.json
 0950bc5fea4eb1b3e96e9c4093348ab4b50cb9a7 data/c/tags/item/foods/dragon_fruit.json
 f9f8897faa7780e5a42041888228a1bd45bed9f4 data/c/tags/item/foods/edible_when_placed.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/c/tags/item/foods/food_poisoning.json
-e9748c13361bc01eccb48b70bcc5944a2468d463 data/c/tags/item/foods/fruit.json
+237a2185b4d19518f221c5d3e6e2896ab200148b data/c/tags/item/foods/fruit.json
 6b0f13332a3de8deefc99586abc73a38309a7f93 data/c/tags/item/foods/golden.json
 1994a9629adb6fbad511af315be5a191bebd14af data/c/tags/item/foods/grape.json
 92b9a19442594a77b70f83d5f97fe0f91cfc9724 data/c/tags/item/foods/grapefruit.json
@@ -49,5 +49,5 @@ b4148ef882d0230d52afa0b05ebb2962e7104860 data/c/tags/item/tea_leaves.json
 00230a773dad5d70a5557d103606d36dbd1432fd data/c/tags/item/tea_leaves/green.json
 946a3bcba25cb2d794d55d360f7600eb69c0db32 data/c/tags/item/tea_leaves/yellow.json
 a6ba90966e29ae80f1ab9efb7b769b6b2eeeb488 data/minecraft/tags/item/dyeable.json
-26461bf312d2ac28371cf6c341beaccc12baf307 data/minecraft/tags/item/fox_food.json
+beac1e7ed0a2e465bcbc0bc1e4c51d277ba55c8c data/minecraft/tags/item/fox_food.json
 5ef931f9b91cefad0e64308664f8f55e4064f43c data/minecraft/tags/item/villager_plantable_seeds.json

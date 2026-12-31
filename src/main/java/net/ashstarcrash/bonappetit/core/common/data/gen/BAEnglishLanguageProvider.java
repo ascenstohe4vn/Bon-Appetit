@@ -21,6 +21,7 @@ public class BAEnglishLanguageProvider extends LanguageProvider {
     String C = ModUtil.COMMON.id();
 
     private static final Map<String, String> ITEM_OVERRIDES = Map.ofEntries(
+            Map.entry("blackberries", "Blackberries"),
             Map.entry("corn_on_a_cob", "Corn on a Cob")
     );
     private static final Map<String, String> BLOCK_OVERRIDES = Map.ofEntries(
@@ -132,7 +133,7 @@ public class BAEnglishLanguageProvider extends LanguageProvider {
 
             String path = block.getId().getPath();
             String name = BLOCK_OVERRIDES.getOrDefault(path, toTitleCase(path));
-            add("block." + BA + "." + path, toTitleCase(path));
+            add("block." + BA + "." + path, name);
         });
 
         BAEntities.ENTITIES.getEntries().forEach(entity -> {

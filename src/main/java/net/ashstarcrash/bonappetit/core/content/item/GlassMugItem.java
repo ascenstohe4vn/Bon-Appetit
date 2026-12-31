@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import org.jetbrains.annotations.NotNull;
 
 public class GlassMugItem extends BAMugDrinkItem {
     public GlassMugItem(Properties properties) {
@@ -22,13 +23,11 @@ public class GlassMugItem extends BAMugDrinkItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         BlockHitResult blockhitresult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 
-        if (blockhitresult.getType() == HitResult.Type.MISS) {
-            return InteractionResultHolder.pass(itemstack);
-        } else {
+        if (blockhitresult.getType() != HitResult.Type.MISS) {
             if (blockhitresult.getType() == HitResult.Type.BLOCK) {
                 BlockPos blockpos = blockhitresult.getBlockPos();
                 if (!level.mayInteract(player, blockpos)) {
@@ -45,8 +44,7 @@ public class GlassMugItem extends BAMugDrinkItem {
                     );
                 }
             }
-
-            return InteractionResultHolder.pass(itemstack);
         }
+        return InteractionResultHolder.pass(itemstack);
     }
 }

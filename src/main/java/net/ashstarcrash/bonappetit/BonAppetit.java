@@ -1,6 +1,7 @@
 package net.ashstarcrash.bonappetit;
 
 import com.mojang.logging.LogUtils;
+import net.ashstarcrash.bonappetit.compat.ModUtil;
 import net.ashstarcrash.bonappetit.core.common.data.recipe.RecipeCategories;
 import net.ashstarcrash.bonappetit.core.common.event.*;
 import net.ashstarcrash.bonappetit.core.content.blockentity.CopperTankEntity;
@@ -68,6 +69,11 @@ public class BonAppetit {
         event.modify(Items.GLISTERING_MELON_SLICE, builder -> builder.set(DataComponents.FOOD, new FoodProperties.Builder().nutrition(4).saturationModifier(0.4f).effect(
                 () -> new MobEffectInstance(MobEffects.REGENERATION, 100), 1.0F).build()));
         event.modify(Items.CAKE, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 16));
+
+        if (ModUtil.AT.isLoaded()) {
+            event.modify(ModUtil.AT.getItem("currant_muffin"), builder -> builder.set(DataComponents.FOOD, new FoodProperties.Builder().nutrition(6).saturationModifier(0.65f).build()));
+        }
+
         event.modifyMatching(Item::hasCraftingRemainingItem, builder -> builder.remove(DataComponents.BUCKET_ENTITY_DATA));
     }
 

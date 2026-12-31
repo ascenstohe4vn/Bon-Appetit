@@ -2,7 +2,6 @@ package net.ashstarcrash.bonappetit.core.common.data.gen;
 
 import net.ashstarcrash.bonappetit.BonAppetit;
 import net.ashstarcrash.bonappetit.compat.ModUtil;
-import net.ashstarcrash.bonappetit.core.registry.BABlocks;
 import net.ashstarcrash.bonappetit.core.common.template.BAFlavorCandleCakeBlock;
 import net.ashstarcrash.bonappetit.core.registry.FlavoredItems;
 import net.minecraft.core.Direction;
@@ -36,6 +35,8 @@ public class BABlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         pomegranateBlock(POMEGRANATE_BLOCK.get());
+        bushBlock(BLACKBERRY_BUSH.get(), "blackberry_bush_stage", "blackberry_bush_stage");
+
         marmaladeBlock(BLOOD_ORANGE_MARMALADE_BLOCK);
         simpleBlock(PANETTONE.get());
         simpleBlock(STOLLEN.get());
@@ -49,7 +50,7 @@ public class BABlockStateProvider extends BlockStateProvider {
     private ResourceLocation key(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block);
     }
-    public void makeBush(SweetBerryBushBlock block, String modelName, String textureName) {Function<BlockState, ConfiguredModel[]> function = state -> states(state, modelName, textureName);getVariantBuilder(block).forAllStates(function);}
+    public void bushBlock(SweetBerryBushBlock block, String modelName, String textureName) {Function<BlockState, ConfiguredModel[]> function = state -> states(state, modelName, textureName);getVariantBuilder(block).forAllStates(function);}
     private ConfiguredModel[] states(BlockState state, String modelName, String textureName) {ConfiguredModel[] models = new ConfiguredModel[1];models[0] = new ConfiguredModel(models().cross(modelName + state.getValue(SweetBerryBushBlock.AGE), ResourceLocation.fromNamespaceAndPath(BonAppetit.ID, "block/" + textureName + state.getValue(SweetBerryBushBlock.AGE))).renderType("cutout"));return models;}
     private void saplingBlock(DeferredBlock<SaplingBlock> blockRegistryObject) {simpleBlock(blockRegistryObject.get(), models().cross(BuiltInRegistries.BLOCK.getKey(blockRegistryObject.get()).getPath(), blockTexture(blockRegistryObject.get())).renderType("cutout"));}
     private void blockWithItem(DeferredBlock<?> deferredBlock) {simpleBlockWithItem(deferredBlock.get(), cubeAll(deferredBlock.get()));}

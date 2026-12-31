@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_currant": {
+      "conditions": {
+        "items": [
+          {
+            "items": "atmospheric:currant"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bonappetit:compat/atmospheric/currant_squash"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_currant"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bonappetit:compat/atmospheric/currant_squash"
+    ]
+  }
+}

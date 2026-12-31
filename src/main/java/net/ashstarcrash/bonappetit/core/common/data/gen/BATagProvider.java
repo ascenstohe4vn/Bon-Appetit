@@ -158,7 +158,7 @@ public class BATagProvider {
                     .add(WINGED_GOLDEN_STRAWBERRY.get())
                     .add(BLUEBERRIES.get())
                     .add(RASPBERRIES.get())
-                    .add(BLACK_RASPBERRIES.get())
+                    .add(BLACKBERRIES.get())
                     .add(ACORN.get())
                     .add(ROASTED_ACORN.get())
                     .add(CORN.get())
@@ -254,7 +254,7 @@ public class BATagProvider {
                     .add(CRANBERRIES.get())
                     .add(BLUEBERRIES.get())
                     .add(RASPBERRIES.get())
-                    .add(BLACK_RASPBERRIES.get())
+                    .add(BLACKBERRIES.get())
                     .addOptional(ModUtil.AT.asResource("blood_orange"));
 
             this.tag(FOODS_BERRY)
@@ -265,7 +265,7 @@ public class BATagProvider {
                     .add(CRANBERRIES.get())
                     .add(BLUEBERRIES.get())
                     .add(RASPBERRIES.get())
-                    .add(BLACK_RASPBERRIES.get())
+                    .add(BLACKBERRIES.get())
                     .add(COFFEE_CHERRIES.get());
 
             this.tag(FOODS_VEGETABLE)
@@ -364,7 +364,7 @@ public class BATagProvider {
                     .add(GOLDEN_STRAWBERRIES.get())
                     .add(BLUEBERRIES.get())
                     .add(RASPBERRIES.get())
-                    .add(BLACK_RASPBERRIES.get());
+                    .add(BLACKBERRIES.get());
 
             this.tag(DYEABLE)
                     .add(SUGAR_COOKIE.get())

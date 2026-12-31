@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-29T20:14:24.445979409	Item Models: bonappetit
+// 1.21.1	2026-12-31T01:03:13.359818588	Item Models: bonappetit
 ec3c3ea6a4c300bc3d777f48d375957a22f30006 assets/bonappetit/models/item/acorn.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/almond.json
 5953bac818e0925ab2b3cb45857599a494346edf assets/bonappetit/models/item/ambrosia_salad.json
@@ -20,8 +20,8 @@ c7dbf4f2e90073b3fb6f3c197e6d14073fe869be assets/bonappetit/models/item/banana_br
 7994625c4a199a859efb472f5feb4f7374ca4c99 assets/bonappetit/models/item/banana_milk_bottle.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/banana_popsicle.json
 707bc538bfe6b1d70b338ec885874797c0c19a02 assets/bonappetit/models/item/banana_smoothie.json
-aa023740ca93b0df0bf8e1046aadd96d814dba51 assets/bonappetit/models/item/black_raspberries.json
 c2dcab64d245688529698264c3369795f90fdf70 assets/bonappetit/models/item/black_tea_leaves.json
+1ab7c1287317f38315d58b97be7eec1e223633b2 assets/bonappetit/models/item/blackberries.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_cake.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_cake_slice.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/blood_orange_gummy.json
@@ -81,6 +81,7 @@ b47758a82989be504bea87b5c45d6517718f9521 assets/bonappetit/models/item/corn_kern
 2462ff8aea5a6ea8873c6c98e0d3262689e513d8 assets/bonappetit/models/item/corn_tortilla.json
 e81d54d3bdd4a32fcaa1e85450bae986f37e4822 assets/bonappetit/models/item/cornbread.json
 78a66ddfa49542c43ca498a598c2fe14f9ef381d assets/bonappetit/models/item/cranberries.json
+89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/currant_squash.json
 fa6407b1906be0ee086bc69b628f409de5d0bf3e assets/bonappetit/models/item/dough.json
 7b82696f480bb4d41f646dd67abf5cbf2dfb0262 assets/bonappetit/models/item/dragon_fruit.json
 89d849f8402808fb338ba625700532098be6eb45 assets/bonappetit/models/item/dragon_fruit_gummy.json

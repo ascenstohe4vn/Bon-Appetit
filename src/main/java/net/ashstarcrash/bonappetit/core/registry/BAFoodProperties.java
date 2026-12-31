@@ -240,6 +240,11 @@ public class BAFoodProperties {
     public static class Compat {
         public static final Map<Item, FoodProperties> VANILLA_EFFECTS = (new ImmutableMap.Builder<Item, FoodProperties>())
                 .put(BEETROOT_SOUP, new FoodProperties.Builder().effect(() -> new MobEffectInstance(ROOTED, 600), 1F).build()).build();
+
+        public static final FoodProperties CURRANT_SQUASH = (new FoodProperties.Builder())
+                .nutrition(8).saturationModifier(0.6F)
+                .effect(() -> new MobEffectInstance(RESONANCE, 300, 0), 1F).build();
+
         public static final FoodProperties COCHINEAL_SPONGECAKE = (new FoodProperties.Builder())
                 .nutrition(6).saturationModifier(0.65F)
                 .effect(() -> new MobEffectInstance(NUZLOCKE, 12000, 1), 1F)

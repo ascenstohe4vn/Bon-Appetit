@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "bonappetit:item/black_raspberries"
+    "layer0": "bonappetit:item/blackberries"
   }
 }

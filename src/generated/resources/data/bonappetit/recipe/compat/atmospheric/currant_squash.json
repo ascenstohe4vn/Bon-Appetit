@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/currant"
+    },
+    {
+      "tag": "c:foods/currant"
+    },
+    {
+      "tag": "c:foods/currant"
+    },
+    {
+      "item": "bonappetit:lemon_slice"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "bonappetit:water_mug"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bonappetit:currant_squash"
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-28T01:35:13.469478487	Loot Tables
+// 1.21.1	2026-12-30T23:13:36.319671749	Loot Tables
 88907e4f7e87706d849aec3b690c1e16b2a53925 data/bonappetit/loot_table/blocks/apple_cake.json
 10af3c4a4b1803766fd5dfe2f0b748f4b23f62b7 data/bonappetit/loot_table/blocks/apple_cake_candle_cake.json
 5892a3fc43e05dbad2ebc662a3f27bbeeb38924a data/bonappetit/loot_table/blocks/banana_cake.json
@@ -12,6 +12,7 @@ e228f08db0b9a9458b17b14f3504e23b9c417ca6 data/bonappetit/loot_table/blocks/black
 2721243f3b1a2b919cfd207150e3bf51666df04a data/bonappetit/loot_table/blocks/black_candle_lime_cake_cake.json
 51bbe3fed033753d8142928cd8fdc6850ba5e07f data/bonappetit/loot_table/blocks/black_candle_orange_cake_cake.json
 1bb631c606619260d0b04308b7615bc9029d1695 data/bonappetit/loot_table/blocks/black_candle_pineapple_cake_cake.json
+cd4cb49e66765af5298cc7fb94e387dde8f5f937 data/bonappetit/loot_table/blocks/blackberry_bush.json
 573ab8f42ff514ea3d7dcae25b7474669467b381 data/bonappetit/loot_table/blocks/blood_orange_cake.json
 6d71f548251dc356b170bfb06521fe4cfaca97d9 data/bonappetit/loot_table/blocks/blood_orange_cake_candle_cake.json
 a1270dd4ab07e83a35ae41172298fe22597e9604 data/bonappetit/loot_table/blocks/blood_orange_marmalade_block.json

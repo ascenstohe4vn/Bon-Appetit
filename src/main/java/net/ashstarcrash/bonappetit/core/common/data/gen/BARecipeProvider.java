@@ -9,6 +9,7 @@ import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.registry.BATags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
@@ -54,48 +55,16 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_cake", has(CAKE)).save(recipeOutput);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CAKE, 1).requires(CAKE_SLICE).requires(CAKE_SLICE).requires(CAKE_SLICE).requires(CAKE_SLICE).requires(CAKE_SLICE).requires(CAKE_SLICE).requires(CAKE_SLICE)
                 .unlockedBy("has_cake", has(CAKE)).save(recipeOutput, "bonappetit:cake_from_cake_slices");
-
-        /*ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CHERRY_PIE, 2).requires(CHERRIES).requires(CHERRIES).requires(CHERRIES).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_cherries", has(CHERRIES)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CHERRY_PIE_SLICE.get(), 4).requires(CHERRY_PIE)
-                .unlockedBy("has_cherry_pie", has(CHERRY_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CHERRY_PIE, 1).requires(CHERRY_PIE_SLICE).requires(CHERRY_PIE_SLICE).requires(CHERRY_PIE_SLICE).requires(CHERRY_PIE_SLICE)
-                .unlockedBy("has_cherry_pie_slice", has(CHERRY_PIE_SLICE)).save(recipeOutput, "bonappetit:cherry_pie_from_cherry_pie_slices");
         
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, APPLE_SLICE.get(), 2).requires(APPLE).unlockedBy("has_apple", has(APPLE)).save(recipeOutput);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, CANDY_APPLE.get(), 1).pattern("T").pattern("S").pattern("#").define('#', APPLE).define('S', SUGAR).define('T', STICK).unlockedBy("has_apple", has(APPLE)).save(recipeOutput);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, CARAMEL_APPLE.get(), 1).pattern("T").pattern("C").pattern("#").define('#', GREEN_APPLE).define('C', CARAMEL).define('T', STICK).unlockedBy("has_apple", has(APPLE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, APPLE_PIE, 2).requires(APPLE).requires(APPLE).requires(APPLE).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_apple", has(APPLE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, APPLE_PIE_SLICE.get(), 4).requires(APPLE_PIE)
-                .unlockedBy("has_apple_pie", has(APPLE_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, APPLE_PIE, 1).requires(APPLE_PIE_SLICE).requires(APPLE_PIE_SLICE).requires(APPLE_PIE_SLICE).requires(APPLE_PIE_SLICE)
-                .unlockedBy("has_apple_pie_slice", has(APPLE_PIE_SLICE)).save(recipeOutput, "bonappetit:apple_pie_from_apple_pie_slices");
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GRAPEFRUIT_SLICE.get(), 2).requires(GRAPEFRUIT)
                 .unlockedBy("has_grapefruit", has(GRAPEFRUIT)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GRAPEFRUIT_PIE, 2).requires(GRAPEFRUIT).requires(GRAPEFRUIT).requires(GRAPEFRUIT).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_grapefruit", has(GRAPEFRUIT)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GRAPEFRUIT_PIE_SLICE.get(), 4).requires(GRAPEFRUIT_PIE)
-                .unlockedBy("has_grapefruit_pie", has(GRAPEFRUIT_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GRAPEFRUIT_PIE, 1).requires(GRAPEFRUIT_PIE_SLICE).requires(GRAPEFRUIT_PIE_SLICE).requires(GRAPEFRUIT_PIE_SLICE).requires(GRAPEFRUIT_PIE_SLICE)
-                .unlockedBy("has_grapefruit_pie_slice", has(GRAPEFRUIT_PIE_SLICE)).save(recipeOutput, "bonappetit:grapefruit_pie_from_grapefruit_pie_slices");
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ORANGE_SLICE.get(), 2).requires(ORANGE)
                 .unlockedBy("has_orange", has(ORANGE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ORANGE_PIE, 2).requires(ORANGE).requires(ORANGE).requires(ORANGE).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_orange", has(ORANGE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ORANGE_PIE_SLICE.get(), 4).requires(ORANGE_PIE)
-                .unlockedBy("has_orange_pie", has(ORANGE_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ORANGE_PIE, 1).requires(ORANGE_PIE_SLICE).requires(ORANGE_PIE_SLICE).requires(ORANGE_PIE_SLICE).requires(ORANGE_PIE_SLICE)
-                .unlockedBy("has_orange_pie_slice", has(ORANGE_PIE_SLICE)).save(recipeOutput, "bonappetit:orange_pie_from_orange_pie_slices");
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MANGO_PIE, 2).requires(MANGO).requires(MANGO).requires(MANGO).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_mango", has(MANGO)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MANGO_PIE_SLICE.get(), 4).requires(MANGO_PIE)
-                .unlockedBy("has_mango_pie", has(MANGO_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MANGO_PIE, 1).requires(MANGO_PIE_SLICE).requires(MANGO_PIE_SLICE).requires(MANGO_PIE_SLICE).requires(MANGO_PIE_SLICE)
-                .unlockedBy("has_mango_pie_slice", has(MANGO_PIE_SLICE)).save(recipeOutput, "bonappetit:mango_pie_from_mango_pie_slices");*/
         
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, PUMPKIN_SLICE.get(), 9).requires(PUMPKIN)
                 .unlockedBy("has_pumpkin", has(PUMPKIN)).save(recipeOutput);
@@ -108,16 +77,6 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
         
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_SLICE.get(), 2).requires(LEMON)
                 .unlockedBy("has_lemon", has(LEMON)).save(recipeOutput);
-        /*ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_TART, 2).requires(LEMON).requires(LEMON).requires(LEMON).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_lemon", has(LEMON)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_TART_SLICE.get(), 4).requires(LEMON_TART)
-                .unlockedBy("has_lemon_tart", has(LEMON_TART)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_TART, 1).requires(LEMON_TART_SLICE).requires(LEMON_TART_SLICE).requires(LEMON_TART_SLICE).requires(LEMON_TART_SLICE)
-                .unlockedBy("has_lemon_tart_slice", has(LEMON_TART_SLICE)).save(recipeOutput, "bonappetit:lemon_tart_from_lemon_tart_slices");
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_CAKE_SLICE.get(), 7).requires(LEMON_CAKE)
-                .unlockedBy("has_lemon_cake", has(LEMON_CAKE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LEMON_CAKE, 1).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE).requires(LEMON_CAKE_SLICE)
-                .unlockedBy("has_lemon_cake", has(LEMON_CAKE)).save(recipeOutput, "bonappetit:lemon_cake_from_lemon_cake_slices");*/
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LIME_SLICE.get(), 2).requires(LIME)
                 .unlockedBy("has_lime", has(LIME)).save(recipeOutput);
@@ -127,10 +86,6 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .setRecipeBookTab(CookingPotRecipeBookTab.SWEETS)
                 .unlockedBy("has_lime_slice", has(LIME_SLICE))
                 .build(recipeOutput, "bonappetit:candied_lime_slices_from_cooking");
-        //ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LIME_CAKE_SLICE.get(), 7).requires(LIME_CAKE)
-        //        .unlockedBy("has_lime_cake", has(LIME_CAKE)).save(recipeOutput);
-        //ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LIME_CAKE, 1).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE).requires(LIME_CAKE_SLICE)
-        //        .unlockedBy("has_lime_cake", has(LIME_CAKE)).save(recipeOutput, "bonappetit:lime_cake_from_lime_cake_slices");
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, MELON_SLICE, 9).requires(MELON)
                 .unlockedBy("has_melon", has(MELON)).save(recipeOutput);
@@ -142,12 +97,6 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DRAGON_FRUIT_SLICE.get(), 2).requires(DRAGON_FRUIT)
                 .unlockedBy("has_dragon_fruit", has(DRAGON_FRUIT)).save(recipeOutput);
-        /*ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DRAGON_FRUIT_PIE, 2).requires(DRAGON_FRUIT).requires(DRAGON_FRUIT).requires(DRAGON_FRUIT).requires(SUGAR).requires(Tags.Items.EGGS).requires(PIE_CRUST)
-                .unlockedBy("has_dragon_fruit", has(DRAGON_FRUIT)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DRAGON_FRUIT_PIE_SLICE.get(), 4).requires(DRAGON_FRUIT_PIE)
-                .unlockedBy("has_dragon_fruit_pie", has(DRAGON_FRUIT_PIE)).save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, DRAGON_FRUIT_PIE, 1).requires(DRAGON_FRUIT_PIE_SLICE).requires(DRAGON_FRUIT_PIE_SLICE).requires(DRAGON_FRUIT_PIE_SLICE).requires(DRAGON_FRUIT_PIE_SLICE)
-                .unlockedBy("has_dragon_fruit_pie_slice", has(DRAGON_FRUIT_PIE_SLICE)).save(recipeOutput, "bonappetit:dragon_fruit_pie_from_dragon_fruit_pie_slices");*/
         
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, COCONUT_SLICE.get(), 2).requires(COCONUT)
                 .unlockedBy("has_coconut", has(COCONUT)).save(recipeOutput);
@@ -273,6 +222,15 @@ public class BARecipeProvider extends RecipeProvider implements IConditionBuilde
                 .requires(BATags.Items.FOODS_DRAGON_FRUIT).requires(BATags.Items.FOODS_LEMON).requires(BATags.Items.FOODS_ORANGE)
                 .requires(RICE.get()).requires(RICE.get()).requires(RICE.get()).requires(STICK)
                 .unlockedBy("has_rice", has(RICE.get())).save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, CURRANT_SQUASH.get(), 1)
+                .requires(ModUtil.COMMON.tag(Registries.ITEM, "foods/currant"))
+                .requires(ModUtil.COMMON.tag(Registries.ITEM, "foods/currant"))
+                .requires(ModUtil.COMMON.tag(Registries.ITEM, "foods/currant"))
+                .requires(LEMON_SLICE.get())
+                .requires(SUGAR)
+                .requires(WATER_MUG.get())
+                .unlockedBy("has_currant", has(ModUtil.AT.getItem("currant"))).save(ModUtil.AT.output(recipeOutput), ModUtil.BA.asResource("compat/" + ModUtil.AT.id() + "/currant_squash"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, COCHINEAL_SPONGECAKE.get(), 4).pattern("#C#").pattern("EHE").pattern("#W#")
                 .define('#', ModUtil.AT.getItem("blood_orange")).define('C', ModUtil.AT.getItem("carmine_husk")).define('W', WHEAT).define('E', Tags.Items.EGGS).define('H', Tags.Items.DRINKS_HONEY)

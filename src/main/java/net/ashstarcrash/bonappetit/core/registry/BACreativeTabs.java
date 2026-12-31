@@ -131,13 +131,13 @@ public class BACreativeTabs {
     }
 
     private static void addBerries(CreativeModeTab.Output output) {
+        output.accept(BLACKBERRIES);
         output.accept(BLUEBERRIES);
         output.accept(CRANBERRIES);
         if (ModUtil.AT.isLoaded()) output.accept(ModUtil.AT.getItem("currant"));
         altTabAccept(output, GLOW_BERRIES);
         if (ModUtil.UA.isLoaded()) output.accept(ModUtil.UA.getItem("mulberries"));
         output.accept(RASPBERRIES);
-        output.accept(BLACK_RASPBERRIES);
         output.accept(STRAWBERRIES);
         output.accept(GOLDEN_STRAWBERRIES);
         output.accept(WINGED_STRAWBERRY);
@@ -187,7 +187,7 @@ public class BACreativeTabs {
         altTabAccept(output, SUNFLOWER);
         altTabAccept(output, TORCHFLOWER);
 
-        // leaves, tea and coffee
+        // herbs, tea and coffee
         if (ModUtil.AT.isLoaded()) output.accept(ModUtil.AT.getItem("aloe_leaves"));
         output.accept(GREEN_TEA_LEAVES);
         output.accept(YELLOW_TEA_LEAVES);
@@ -354,6 +354,7 @@ public class BACreativeTabs {
         output.accept(BLUEBERRY_LIMEADE);
         output.accept(CHERRY_LIME_REFRESHER);
         output.accept(LIME_GREEN_TEA);
+        if (ModUtil.AT.isLoaded()) output.accept(CURRANT_SQUASH);
 
         // alcohols
         output.accept(APPLEJACK);

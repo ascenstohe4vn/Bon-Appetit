@@ -1,42 +1,55 @@
 package net.ashstarcrash.bonappetit.core.common.data.gen;
 
-import net.ashstarcrash.bonappetit.core.registry.BABlocks;
-import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.common.template.BAFlavorCandleCakeBlock;
+import net.ashstarcrash.bonappetit.core.common.util.MinMaxRange;
+import net.ashstarcrash.bonappetit.core.registry.BAItems;
 import net.ashstarcrash.bonappetit.core.registry.FlavoredItems;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CakeBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.Map;
 import java.util.Set;
 
+import static net.ashstarcrash.bonappetit.core.registry.BABlocks.*;
+
 public class BABlockLootTableProvider extends BlockLootSubProvider {
     private final Set<Block> knownBlocks = new java.util.HashSet<>();
-
     protected BABlockLootTableProvider(HolderLookup.Provider registries) {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
     @Override
     protected void generate() {
-        dropSelf(BABlocks.COPPER_TANK.get());
-        dropSelf(BABlocks.BLOOD_ORANGE_MARMALADE_BLOCK.get());
-        dropSelf(BABlocks.COCHINEAL_SPONGECAKE.get());
+        Holder<Enchantment> fortune = this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+
+        addBerryBushLoot(BLACKBERRY_BUSH.get(), BAItems.BLACKBERRIES, new MinMaxRange(1F, 3F), new MinMaxRange(2F, 4F), fortune);
+
+        dropSelf(COPPER_TANK.get());
+        dropSelf(BLOOD_ORANGE_MARMALADE_BLOCK.get());
+        dropSelf(COCHINEAL_SPONGECAKE.get());
         dropCake(Blocks.CAKE, BAItems.CAKE_SLICE.get());
         for (FlavoredItems.Flavor flavor : FlavoredItems.Flavor.values()) {
             if (!FlavoredItems.isAvailable(flavor, FlavoredItems.ItemType.CAKE)) continue;
@@ -47,6 +60,24 @@ public class BABlockLootTableProvider extends BlockLootSubProvider {
 
             dropCake((Block) cake.asItemLike(), slice.asItemLike());
         }
+    }
+
+    protected void addBerryBushLoot(Block block, ItemLike item, MinMaxRange age2, MinMaxRange age3, Holder<Enchantment> fortune) {
+        this.add(block, LootTable.lootTable()
+                .withPool(berryPool(block, item, 3, age3.min(), age3.max(), fortune))
+                .withPool(berryPool(block, item, 2, age2.min(), age2.max(), fortune))
+                .apply(ApplyExplosionDecay.explosionDecay()));
+    }
+
+    private static LootPool.Builder berryPool(Block block, ItemLike item, int age, float min, float max, Holder<Enchantment> fortune) {
+        StatePropertiesPredicate.Builder agePredicate = StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, age);
+        return LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .setBonusRolls(ConstantValue.exactly(0.0F))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(agePredicate))
+                .add(LootItem.lootTableItem(item))
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)))
+                .apply(ApplyBonusCount.addUniformBonusCount(fortune, 1));
     }
 
     protected void dropCake(Block cakeBlock, ItemLike sliceItem) {

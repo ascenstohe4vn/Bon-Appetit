@@ -80,27 +80,58 @@ public class GameEvents {
     private static final MobEffectConfigRule[] RULES = new MobEffectConfigRule[] {
             new MobEffectConfigRule(() -> BAEffects.TWIN_STRIKE, BAConfig.TWIN_STRIKE_MOB_SPAWNING, BAConfig.SPAWNABLE_TWIN_STRIKE_MOBS),
             new MobEffectConfigRule(() -> BAEffects.FLAK, BAConfig.FLAK_MOB_SPAWNING, BAConfig.SPAWNABLE_FLAK_MOBS),
+            new MobEffectConfigRule(() -> BAEffects.REFLECTION, BAConfig.REFLECTION_MOB_SPAWNING, BAConfig.SPAWNABLE_REFLECTION_MOBS),
+            new MobEffectConfigRule(() -> BAEffects.ZEST, BAConfig.ZEST_MOB_SPAWNING, BAConfig.SPAWNABLE_ZEST_MOBS),
             new MobEffectConfigRule(() -> BAEffects.PROLIFERATE, BAConfig.PROLIFERATE_MOB_SPAWNING, BAConfig.SPAWNABLE_PROLIFERATE_MOBS)
     };
 
     @SubscribeEvent
     public static void addWanderingTrades(WandererTradesEvent event) {
-        List<VillagerTrades.ItemListing> common = event.getGenericTrades();
-        List<VillagerTrades.ItemListing> rare = event.getRareTrades();
+        if (BAConfig.ADDITIONAL_WANDERING_TRADER_TRADES.get()) {
+            List<VillagerTrades.ItemListing> common = event.getGenericTrades();
+            List<VillagerTrades.ItemListing> rare = event.getRareTrades();
 
-        common.add((entity, randomSource) -> new MerchantOffer(
-                new ItemCost(Items.EMERALD, 1),
-                new ItemStack(BAItems.CORN_KERNELS.get(), 1), 12, 1, 0.05f));
-        rare.add((entity, randomSource) -> new MerchantOffer(
-                new ItemCost(Items.EMERALD, 2),
-                new ItemStack(Items.COCOA_BEANS, 1), 12, 1, 0.05f));
-        rare.add((entity, randomSource) -> new MerchantOffer(
-                new ItemCost(Items.EMERALD, 2),
-                new ItemStack(BAItems.POMEGRANATE_SEEDS.get(), 1), 12, 1, 0.05f));
-        if (ModUtil.AT.isLoaded()) {
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(BAItems.CORN_KERNELS.get(), 1), 12, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(BAItems.RICE.get(), 1), 12, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(Items.MELON, 1), 4, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(BAItems.BLACKBERRIES.get(), 2), 12, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(Items.SWEET_BERRIES, 2), 12, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(Items.CRIMSON_FUNGUS, 1), 9, 1, 0.05f));
+            common.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(Items.WARPED_FUNGUS, 1), 9, 1, 0.05f));
+
             rare.add((entity, randomSource) -> new MerchantOffer(
                     new ItemCost(Items.EMERALD, 2),
-                    new ItemStack(BAItems.COCHINEAL_SPONGECAKE.get(), 4), 4, 1, 0.05f));
+                    new ItemStack(Items.COCOA_BEANS, 1), 12, 1, 0.05f));
+            rare.add((entity, randomSource) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 2),
+                    new ItemStack(BAItems.POMEGRANATE_SEEDS.get(), 1), 12, 1, 0.05f));
+
+            if (ModUtil.AT.isLoaded()) {
+                common.add((entity, randomSource) -> new MerchantOffer(
+                        new ItemCost(Items.EMERALD, 1),
+                        new ItemStack(ModUtil.AT.getItem("passion_fruit"), 1), 4, 1, 0.05f));
+                common.add((entity, randomSource) -> new MerchantOffer(
+                        new ItemCost(Items.EMERALD, 1),
+                        new ItemStack(ModUtil.AT.getItem("currant"), 2), 12, 1, 0.05f));
+
+                rare.add((entity, randomSource) -> new MerchantOffer(
+                        new ItemCost(Items.EMERALD, 3),
+                        new ItemStack(ModUtil.AT.getItem("blood_orange"), 1), 2, 1, 0.05f));
+            }
         }
     }
 

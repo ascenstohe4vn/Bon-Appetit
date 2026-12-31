@@ -54,7 +54,7 @@ public class BADataMapProvider extends DataMapProvider {
         compostables.add(STRAWBERRIES.getId(), new Compostable(0.3F), false);
         compostables.add(BLUEBERRIES.getId(), new Compostable(0.3F), false);
         compostables.add(RASPBERRIES.getId(), new Compostable(0.3F), false);
-        compostables.add(BLACK_RASPBERRIES.getId(), new Compostable(0.3F), false);
+        compostables.add(BLACKBERRIES.getId(), new Compostable(0.3F), false);
 
         compostables.add(CORN.getId(), new Compostable(0.65F), false);
         compostables.add(ONION.getId(), new Compostable(0.65F), false);
